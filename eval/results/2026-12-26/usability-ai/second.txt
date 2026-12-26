@@ -1,0 +1,80 @@
+Partly completed
+ An index on orders (customer_id, status, created_at DESC) may help, but it was not tested.
+ PostgreSQL 18.7, HypoPG not installed
+ SELECT id, total_amount, created_at
+FROM orders
+WHERE customer_id = 128
+ AND status = 'PAID'
+ AND created_at >= TIMESTAMPTZ '2026-01-01 00:00:00+00'
+ORDER BY created_at DESC
+LIMIT 20
+ Possible indexes, not tested
+ These follow from the conditions of the query. Their gain is unknown.
+ CREATE INDEX ON orders (customer_id, status, created_at DESC); Copy 
+ customer_id is compared with =; status is compared with =; created_at has a range condition and gives the ORDER BY order. Related findings: SortUnderLimit, SeqScanSelectiveFilter.
+ Evidence E1: not tested. Confidence: low.
+ Not tested, because HypoPG cannot be used. The gain is unknown.
+ No index contains customer_id, status, created_at yet. Updates of these columns will become slower, because they can no longer be HOT updates.
+ CREATE INDEX ON orders (customer_id, created_at DESC); Copy 
+ customer_id is compared with =; created_at has a range condition and gives the ORDER BY order. Related findings: SortUnderLimit, SeqScanSelectiveFilter.
+ Evidence E1: not tested. Confidence: low.
+ Not tested, because HypoPG cannot be used. The gain is unknown.
+ No index contains customer_id, created_at yet. Updates of these columns will become slower, because they can no longer be HOT updates.
+ CREATE INDEX ON orders (status, created_at DESC); Copy 
+ status is compared with =; created_at has a range condition and gives the ORDER BY order. Related findings: SortUnderLimit, SeqScanSelectiveFilter.
+ Evidence E1: not tested. Confidence: low.
+ Not tested, because HypoPG cannot be used. The gain is unknown.
+ No index contains status, created_at yet. Updates of these columns will become slower, because they can no longer be HOT updates.
+ Findings
+ Sort before LIMIT
+ About 2,241 rows are sorted by created_at DESC to return 20. An index in this order may avoid the sort.
+ created_at 
+ Rule SortUnderLimit, plan step Limit › Sort
+ Whole table read for a few rows
+ PostgreSQL reads all of orders (about 100,000 rows) to keep about 2,241. An index on the filtered columns may avoid that, unless the estimate is wrong.
+ customer_id = 128 
+ status = 'PAID' 
+ created_at >= TIMESTAMPTZ '2026-01-01 00:00:00+00' 
+ Rule SeqScanSelectiveFilter, plan step Limit › Sort › Seq Scan
+ Current plan, estimated
+ Step
+ Total cost
+ Estimated rows
+ Limit 
+ 2,744.68
+ 20
+ Sort 
+ 2,750.23
+ 2,241
+ Seq Scan on orders 
+ 2,685.00
+ 2,241
+ Keep in mind
+ HypoPG is not installed in this database, so no index was tested.
+ Only this statement was looked at. Other queries and the cost of writes also matter for the decision.
+ 12 indexes not suggested, with reasons
+ orders (customer_id, status, created_at) Works the same for this query as (customer_id, status, created_at DESC).
+ orders (status, customer_id) Works the same for this query as (customer_id, status).
+ orders (customer_id, status) The search kept better candidates of the same width.
+ orders (customer_id, created_at DESC, status) The budget allows testing only 3 candidates.
+ orders (status, created_at DESC, customer_id) The budget allows testing only 3 candidates.
+ orders (created_at DESC) The budget allows testing only 3 candidates.
+ orders (created_at DESC, customer_id) The budget allows testing only 3 candidates.
+ orders (created_at DESC, status) The budget allows testing only 3 candidates.
+ orders (created_at DESC, customer_id, status) The budget allows testing only 3 candidates.
+ orders (created_at DESC, status, customer_id) The budget allows testing only 3 candidates.
+ orders (customer_id) The budget allows testing only 3 candidates.
+ orders (status) The budget allows testing only 3 candidates.
+ Time and effort
+ 1 plans requested, 96 ms in total.
+ checking the statement: 2.8 ms
+ checking the conditions: 0.1 ms
+ connecting: 42.1 ms
+ reading tables and indexes: 36.2 ms
+ asking for the plan: 5.5 ms
+ looking for problems: 0.6 ms
+ searching for indexes: 5.8 ms
+ choosing which indexes to test: 2.7 ms
+ testing indexes: 0.4 ms
+ ranking: 0.0 ms
+ writing the report: 0.2 ms

@@ -1,0 +1,397 @@
+statement,method,beam_width,budget,usable_columns,pool,tested,planner_calls,search_limit_dropped,budget_dropped,best_reduction,best_index,share_of_full,generate_ms,test_ms
+T01,FULL,0,0,1,1,1,3,0,0,0.9980,orders (o_custkey),,27.7275,98.6373
+T01,SINGLE,0,0,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,0.9009,52.7476
+T01,BEAM,2,3,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,64.4030,38.4762
+T01,BEAM,2,5,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,3.1623,39.1446
+T01,BEAM,2,10,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,3.0383,36.5475
+T01,BEAM,4,3,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,2.0127,37.4454
+T01,BEAM,4,5,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,2.0004,33.9165
+T01,BEAM,4,10,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,3.0667,36.5546
+T01,BEAM,8,3,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,2.3745,36.4731
+T01,BEAM,8,5,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,2.4028,45.9093
+T01,BEAM,8,10,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,2.7165,40.5872
+T02,FULL,0,0,1,1,1,3,0,0,0.9980,orders (o_custkey),,1.1404,45.8698
+T02,SINGLE,0,0,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.7976,50.9534
+T02,BEAM,2,3,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,3.2585,42.7440
+T02,BEAM,2,5,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.8039,41.2965
+T02,BEAM,2,10,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,3.0600,56.1553
+T02,BEAM,4,3,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,2.4423,40.3960
+T02,BEAM,4,5,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,2.3240,31.7284
+T02,BEAM,4,10,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.5986,34.6781
+T02,BEAM,8,3,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,2.3886,31.9779
+T02,BEAM,8,5,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.3756,41.6492
+T02,BEAM,8,10,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,3.7059,39.9964
+T03,FULL,0,0,1,1,1,3,0,0,0.9980,orders (o_custkey),,0.5628,43.8958
+T03,SINGLE,0,0,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,0.6942,40.7556
+T03,BEAM,2,3,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.4187,52.1709
+T03,BEAM,2,5,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,2.1077,35.9097
+T03,BEAM,2,10,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.8087,36.7181
+T03,BEAM,4,3,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.5501,33.1192
+T03,BEAM,4,5,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.7712,35.8587
+T03,BEAM,4,10,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.8356,35.6511
+T03,BEAM,8,3,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.5160,39.8546
+T03,BEAM,8,5,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.7156,30.1597
+T03,BEAM,8,10,1,1,1,3,0,0,0.9980,orders (o_custkey),1.0000,1.5546,29.6828
+T04,FULL,0,0,2,4,4,6,0,0,0.9990,"orders (o_orderstatus, o_custkey)",,2.2841,129.0395
+T04,SINGLE,0,0,2,2,2,4,0,0,0.9981,orders (o_custkey),0.9991,0.7388,51.2291
+T04,BEAM,2,3,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,4.5049,70.7411
+T04,BEAM,2,5,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,3.0148,70.7929
+T04,BEAM,2,10,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,3.8223,77.6712
+T04,BEAM,4,3,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.8132,75.5828
+T04,BEAM,4,5,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.9231,76.0489
+T04,BEAM,4,10,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.9370,80.6341
+T04,BEAM,8,3,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.2936,74.8115
+T04,BEAM,8,5,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.8878,75.2669
+T04,BEAM,8,10,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.7550,75.0186
+T05,FULL,0,0,2,4,4,6,0,0,0.9990,"orders (o_orderstatus, o_custkey)",,1.1783,87.6476
+T05,SINGLE,0,0,2,2,2,4,0,0,0.9981,orders (o_custkey),0.9991,0.9568,54.1913
+T05,BEAM,2,3,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.5943,67.9486
+T05,BEAM,2,5,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,4.1120,70.0701
+T05,BEAM,2,10,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,3.8079,68.1308
+T05,BEAM,4,3,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.6466,67.9194
+T05,BEAM,4,5,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.4154,59.4522
+T05,BEAM,4,10,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,1.8807,59.9397
+T05,BEAM,8,3,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.2451,68.6843
+T05,BEAM,8,5,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.5920,67.6670
+T05,BEAM,8,10,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,1.5951,69.0800
+T06,FULL,0,0,2,4,4,6,0,0,0.9990,"orders (o_orderstatus, o_custkey)",,0.7231,90.0233
+T06,SINGLE,0,0,2,2,2,4,0,0,0.9981,orders (o_custkey),0.9991,0.4369,44.6690
+T06,BEAM,2,3,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,1.7995,60.4914
+T06,BEAM,2,5,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.0752,67.6801
+T06,BEAM,2,10,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,1.9381,59.4507
+T06,BEAM,4,3,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,1.9108,58.1645
+T06,BEAM,4,5,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.4021,50.4557
+T06,BEAM,4,10,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,1.2476,68.5914
+T06,BEAM,8,3,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,1.5027,64.8260
+T06,BEAM,8,5,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.9291,70.8667
+T06,BEAM,8,10,2,3,3,5,0,0,0.9989,"orders (o_custkey, o_orderstatus)",0.9999,2.5437,88.6173
+T07,FULL,0,0,2,4,4,6,0,0,0.9980,orders (o_custkey),,1.4531,80.1405
+T07,SINGLE,0,0,2,2,2,4,0,0,0.9980,orders (o_custkey),1.0000,0.3275,45.5714
+T07,BEAM,2,3,2,4,3,5,0,1,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,2.6831,55.4324
+T07,BEAM,2,5,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.7531,66.7903
+T07,BEAM,2,10,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.6102,66.8901
+T07,BEAM,4,3,2,4,3,5,0,1,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.7177,54.9570
+T07,BEAM,4,5,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.9522,66.6774
+T07,BEAM,4,10,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.6671,69.5367
+T07,BEAM,8,3,2,4,3,5,0,1,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.4830,59.3429
+T07,BEAM,8,5,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.5846,72.2348
+T07,BEAM,8,10,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.6055,76.7448
+T08,FULL,0,0,2,4,4,6,0,0,0.9980,orders (o_custkey),,0.6349,72.6860
+T08,SINGLE,0,0,2,2,2,4,0,0,0.9980,orders (o_custkey),1.0000,0.3653,37.6501
+T08,BEAM,2,3,2,4,3,5,0,1,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.3523,52.3308
+T08,BEAM,2,5,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.3585,66.3584
+T08,BEAM,2,10,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.8443,69.6131
+T08,BEAM,4,3,2,4,3,5,0,1,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.5612,60.2976
+T08,BEAM,4,5,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,2.0333,82.3283
+T08,BEAM,4,10,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,2.1587,72.5513
+T08,BEAM,8,3,2,4,3,5,0,1,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.7446,57.0595
+T08,BEAM,8,5,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.9090,75.8343
+T08,BEAM,8,10,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.6996,64.1652
+T09,FULL,0,0,2,4,4,6,0,0,0.9980,orders (o_custkey),,0.6778,72.5351
+T09,SINGLE,0,0,2,2,2,4,0,0,0.9980,orders (o_custkey),1.0000,0.3013,40.9176
+T09,BEAM,2,3,2,4,3,5,0,1,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.3926,56.9651
+T09,BEAM,2,5,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.8825,65.8336
+T09,BEAM,2,10,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.6708,60.0948
+T09,BEAM,4,3,2,4,3,5,0,1,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.3611,52.9935
+T09,BEAM,4,5,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.1913,73.0049
+T09,BEAM,4,10,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.4439,70.4403
+T09,BEAM,8,3,2,4,3,5,0,1,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.2283,50.6240
+T09,BEAM,8,5,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.6700,64.1412
+T09,BEAM,8,10,2,4,4,6,0,0,0.9980,"orders (o_custkey, o_orderdate DESC)",1.0000,1.6015,66.3130
+T10,FULL,0,0,3,15,15,17,0,0,0.9993,"orders (o_orderstatus, o_custkey, o_orderdate DESC)",,1.6024,212.7886
+T10,SINGLE,0,0,3,3,3,5,0,0,0.9982,orders (o_custkey),0.9988,0.4298,46.0575
+T10,BEAM,2,3,3,7,3,5,6,4,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.2164,52.4460
+T10,BEAM,2,5,3,7,5,7,6,2,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,1.9381,78.5435
+T10,BEAM,2,10,3,7,7,9,6,0,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,3.2583,105.6941
+T10,BEAM,4,3,3,12,3,5,2,9,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,1.7509,44.9084
+T10,BEAM,4,5,3,12,5,7,2,7,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.5776,72.1945
+T10,BEAM,4,10,3,12,10,12,2,2,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.1882,129.8089
+T10,BEAM,8,3,3,13,3,5,0,10,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,1.7329,49.2063
+T10,BEAM,8,5,3,13,5,7,0,8,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.1111,70.2520
+T10,BEAM,8,10,3,13,10,12,0,3,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.8883,130.4849
+T11,FULL,0,0,3,15,15,17,0,0,0.9993,"orders (o_orderstatus, o_custkey, o_orderdate DESC)",,0.9590,198.9310
+T11,SINGLE,0,0,3,3,3,5,0,0,0.9982,orders (o_custkey),0.9988,0.2788,46.6295
+T11,BEAM,2,3,3,7,3,5,6,4,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.0491,49.7978
+T11,BEAM,2,5,3,7,5,7,6,2,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,1.7071,81.7516
+T11,BEAM,2,10,3,7,7,9,6,0,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,1.9810,99.8763
+T11,BEAM,4,3,3,12,3,5,2,9,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.7034,50.1223
+T11,BEAM,4,5,3,12,5,7,2,7,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.1843,77.3008
+T11,BEAM,4,10,3,12,10,12,2,2,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.4601,154.1175
+T11,BEAM,8,3,3,13,3,5,0,10,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.4681,58.1056
+T11,BEAM,8,5,3,13,5,7,0,8,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.7544,88.8559
+T11,BEAM,8,10,3,13,10,12,0,3,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.1772,155.6534
+T12,FULL,0,0,3,15,15,17,0,0,0.9993,"orders (o_orderstatus, o_custkey, o_orderdate DESC)",,0.8212,204.9283
+T12,SINGLE,0,0,3,3,3,5,0,0,0.9982,orders (o_custkey),0.9988,0.2913,49.4619
+T12,BEAM,2,3,3,7,3,5,6,4,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,1.5124,56.8570
+T12,BEAM,2,5,3,7,5,7,6,2,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.4231,102.0453
+T12,BEAM,2,10,3,7,7,9,6,0,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,1.7394,111.7983
+T12,BEAM,4,3,3,12,3,5,2,9,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.4331,56.0781
+T12,BEAM,4,5,3,12,5,7,2,7,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.7316,84.9465
+T12,BEAM,4,10,3,12,10,12,2,2,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,3.3636,179.2240
+T12,BEAM,8,3,3,13,3,5,0,10,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.1375,55.0585
+T12,BEAM,8,5,3,13,5,7,0,8,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.3025,80.8477
+T12,BEAM,8,10,3,13,10,12,0,3,0.9993,"orders (o_custkey, o_orderstatus, o_orderdate DESC)",0.9999,2.6623,143.6860
+T13,FULL,0,0,1,1,1,3,0,0,0.9413,orders (o_orderdate),,0.2013,24.6352
+T13,SINGLE,0,0,1,1,1,3,0,0,0.9413,orders (o_orderdate),1.0000,0.1639,22.2453
+T13,BEAM,2,3,1,1,1,3,0,0,0.9413,orders (o_orderdate),1.0000,0.4102,22.8116
+T13,BEAM,2,5,1,1,1,3,0,0,0.9413,orders (o_orderdate),1.0000,0.4975,24.5413
+T13,BEAM,2,10,1,1,1,3,0,0,0.9413,orders (o_orderdate),1.0000,0.3807,23.9398
+T13,BEAM,4,3,1,1,1,3,0,0,0.9413,orders (o_orderdate),1.0000,0.7375,26.0940
+T13,BEAM,4,5,1,1,1,3,0,0,0.9413,orders (o_orderdate),1.0000,0.5344,21.9265
+T13,BEAM,4,10,1,1,1,3,0,0,0.9413,orders (o_orderdate),1.0000,0.4543,25.9305
+T13,BEAM,8,3,1,1,1,3,0,0,0.9413,orders (o_orderdate),1.0000,0.3976,26.7668
+T13,BEAM,8,5,1,1,1,3,0,0,0.9413,orders (o_orderdate),1.0000,0.5357,25.3380
+T13,BEAM,8,10,1,1,1,3,0,0,0.9413,orders (o_orderdate),1.0000,0.4301,25.8301
+T14,FULL,0,0,1,1,1,3,0,0,0.6938,orders (o_orderdate),,0.1124,21.8982
+T14,SINGLE,0,0,1,1,1,3,0,0,0.6938,orders (o_orderdate),1.0000,0.1345,26.4967
+T14,BEAM,2,3,1,1,1,3,0,0,0.6938,orders (o_orderdate),1.0000,0.3792,22.2920
+T14,BEAM,2,5,1,1,1,3,0,0,0.6938,orders (o_orderdate),1.0000,0.3212,23.1976
+T14,BEAM,2,10,1,1,1,3,0,0,0.6938,orders (o_orderdate),1.0000,0.3639,23.8615
+T14,BEAM,4,3,1,1,1,3,0,0,0.6938,orders (o_orderdate),1.0000,0.4321,23.2282
+T14,BEAM,4,5,1,1,1,3,0,0,0.6938,orders (o_orderdate),1.0000,0.4133,22.3535
+T14,BEAM,4,10,1,1,1,3,0,0,0.6938,orders (o_orderdate),1.0000,0.4110,27.4668
+T14,BEAM,8,3,1,1,1,3,0,0,0.6938,orders (o_orderdate),1.0000,0.5284,22.8499
+T14,BEAM,8,5,1,1,1,3,0,0,0.6938,orders (o_orderdate),1.0000,0.5071,23.5231
+T14,BEAM,8,10,1,1,1,3,0,0,0.6938,orders (o_orderdate),1.0000,0.3527,22.6103
+T15,FULL,0,0,1,1,1,3,0,0,0.3173,orders (o_orderdate),,0.1247,26.9300
+T15,SINGLE,0,0,1,1,1,3,0,0,0.3173,orders (o_orderdate),1.0000,0.1858,24.0837
+T15,BEAM,2,3,1,1,1,3,0,0,0.3173,orders (o_orderdate),1.0000,0.4615,22.3782
+T15,BEAM,2,5,1,1,1,3,0,0,0.3173,orders (o_orderdate),1.0000,0.6605,21.9901
+T15,BEAM,2,10,1,1,1,3,0,0,0.3173,orders (o_orderdate),1.0000,0.3618,22.8491
+T15,BEAM,4,3,1,1,1,3,0,0,0.3173,orders (o_orderdate),1.0000,0.3742,21.2153
+T15,BEAM,4,5,1,1,1,3,0,0,0.3173,orders (o_orderdate),1.0000,0.4984,20.9792
+T15,BEAM,4,10,1,1,1,3,0,0,0.3173,orders (o_orderdate),1.0000,0.3857,21.2133
+T15,BEAM,8,3,1,1,1,3,0,0,0.3173,orders (o_orderdate),1.0000,0.2887,21.1951
+T15,BEAM,8,5,1,1,1,3,0,0,0.3173,orders (o_orderdate),1.0000,0.3543,20.0370
+T15,BEAM,8,10,1,1,1,3,0,0,0.3173,orders (o_orderdate),1.0000,0.4128,20.8582
+T16,FULL,0,0,2,4,4,6,0,0,0.9985,"orders (o_orderstatus, o_orderdate)",,0.1445,60.5710
+T16,SINGLE,0,0,2,2,2,4,0,0,0.9435,orders (o_orderdate),0.9449,0.1519,32.9084
+T16,BEAM,2,3,2,4,3,5,0,1,0.9985,"orders (o_orderstatus, o_orderdate)",1.0000,0.5219,40.2058
+T16,BEAM,2,5,2,4,4,6,0,0,0.9985,"orders (o_orderstatus, o_orderdate)",1.0000,0.6447,51.5888
+T16,BEAM,2,10,2,4,4,6,0,0,0.9985,"orders (o_orderstatus, o_orderdate)",1.0000,0.7399,58.1044
+T16,BEAM,4,3,2,4,3,5,0,1,0.9985,"orders (o_orderstatus, o_orderdate)",1.0000,0.6153,43.0784
+T16,BEAM,4,5,2,4,4,6,0,0,0.9985,"orders (o_orderstatus, o_orderdate)",1.0000,0.7302,54.7595
+T16,BEAM,4,10,2,4,4,6,0,0,0.9985,"orders (o_orderstatus, o_orderdate)",1.0000,0.6376,52.0773
+T16,BEAM,8,3,2,4,3,5,0,1,0.9985,"orders (o_orderstatus, o_orderdate)",1.0000,0.8993,43.8877
+T16,BEAM,8,5,2,4,4,6,0,0,0.9985,"orders (o_orderstatus, o_orderdate)",1.0000,0.9085,54.0560
+T16,BEAM,8,10,2,4,4,6,0,0,0.9985,"orders (o_orderstatus, o_orderdate)",1.0000,0.5403,55.0271
+T17,FULL,0,0,2,4,4,6,0,0,0.9901,"orders (o_orderstatus, o_orderdate)",,0.3683,53.6550
+T17,SINGLE,0,0,2,2,2,4,0,0,0.7026,orders (o_orderdate),0.7096,0.1415,30.0876
+T17,BEAM,2,3,2,4,3,5,0,1,0.9901,"orders (o_orderstatus, o_orderdate)",1.0000,0.6584,41.1416
+T17,BEAM,2,5,2,4,4,6,0,0,0.9901,"orders (o_orderstatus, o_orderdate)",1.0000,0.6019,53.3500
+T17,BEAM,2,10,2,4,4,6,0,0,0.9901,"orders (o_orderstatus, o_orderdate)",1.0000,0.4706,50.9783
+T17,BEAM,4,3,2,4,3,5,0,1,0.9901,"orders (o_orderstatus, o_orderdate)",1.0000,0.5137,38.6014
+T17,BEAM,4,5,2,4,4,6,0,0,0.9901,"orders (o_orderstatus, o_orderdate)",1.0000,0.5346,50.4877
+T17,BEAM,4,10,2,4,4,6,0,0,0.9901,"orders (o_orderstatus, o_orderdate)",1.0000,0.4860,51.3950
+T17,BEAM,8,3,2,4,3,5,0,1,0.9901,"orders (o_orderstatus, o_orderdate)",1.0000,0.4482,40.2863
+T17,BEAM,8,5,2,4,4,6,0,0,0.9901,"orders (o_orderstatus, o_orderdate)",1.0000,0.4780,51.8033
+T17,BEAM,8,10,2,4,4,6,0,0,0.9901,"orders (o_orderstatus, o_orderdate)",1.0000,0.4686,53.6464
+T18,FULL,0,0,2,4,4,6,0,0,0.6902,"orders (o_orderstatus, o_orderdate)",,0.4196,56.3126
+T18,SINGLE,0,0,2,2,2,4,0,0,0.2464,orders (o_orderstatus),0.3570,0.1441,29.7405
+T18,BEAM,2,3,2,4,3,5,0,1,0.6902,"orders (o_orderstatus, o_orderdate)",1.0000,0.5301,43.6770
+T18,BEAM,2,5,2,4,4,6,0,0,0.6902,"orders (o_orderstatus, o_orderdate)",1.0000,0.5436,52.5101
+T18,BEAM,2,10,2,4,4,6,0,0,0.6902,"orders (o_orderstatus, o_orderdate)",1.0000,0.8902,65.3397
+T18,BEAM,4,3,2,4,3,5,0,1,0.6902,"orders (o_orderstatus, o_orderdate)",1.0000,0.8507,47.8685
+T18,BEAM,4,5,2,4,4,6,0,0,0.6902,"orders (o_orderstatus, o_orderdate)",1.0000,0.4609,56.8128
+T18,BEAM,4,10,2,4,4,6,0,0,0.6902,"orders (o_orderstatus, o_orderdate)",1.0000,0.6179,55.1648
+T18,BEAM,8,3,2,4,3,5,0,1,0.6902,"orders (o_orderstatus, o_orderdate)",1.0000,0.7629,41.5661
+T18,BEAM,8,5,2,4,4,6,0,0,0.6902,"orders (o_orderstatus, o_orderdate)",1.0000,0.7247,52.8794
+T18,BEAM,8,10,2,4,4,6,0,0,0.6902,"orders (o_orderstatus, o_orderdate)",1.0000,0.7902,65.1948
+T19,FULL,0,0,2,4,4,6,0,0,0.5566,"orders (o_orderpriority, o_orderstatus)",,0.2762,56.8887
+T19,SINGLE,0,0,2,2,2,4,0,0,0.2235,orders (o_orderstatus),0.4015,0.1573,29.9775
+T19,BEAM,2,3,2,3,3,5,0,0,0.5566,"orders (o_orderpriority, o_orderstatus)",1.0000,0.6371,41.9654
+T19,BEAM,2,5,2,3,3,5,0,0,0.5566,"orders (o_orderpriority, o_orderstatus)",1.0000,0.7801,40.8156
+T19,BEAM,2,10,2,3,3,5,0,0,0.5566,"orders (o_orderpriority, o_orderstatus)",1.0000,0.9176,40.6289
+T19,BEAM,4,3,2,3,3,5,0,0,0.5566,"orders (o_orderpriority, o_orderstatus)",1.0000,0.7080,42.2909
+T19,BEAM,4,5,2,3,3,5,0,0,0.5566,"orders (o_orderpriority, o_orderstatus)",1.0000,0.5815,39.6483
+T19,BEAM,4,10,2,3,3,5,0,0,0.5566,"orders (o_orderpriority, o_orderstatus)",1.0000,0.4090,40.9896
+T19,BEAM,8,3,2,3,3,5,0,0,0.5566,"orders (o_orderpriority, o_orderstatus)",1.0000,0.5151,40.3463
+T19,BEAM,8,5,2,3,3,5,0,0,0.5566,"orders (o_orderpriority, o_orderstatus)",1.0000,0.7225,47.7919
+T19,BEAM,8,10,2,3,3,5,0,0,0.5566,"orders (o_orderpriority, o_orderstatus)",1.0000,0.8780,53.1881
+T20,FULL,0,0,2,4,4,6,0,0,0.3161,"orders (o_orderpriority, o_orderstatus)",,0.1586,61.1994
+T20,SINGLE,0,0,2,2,2,4,0,0,0.1963,orders (o_orderpriority),0.6210,0.1892,35.4350
+T20,BEAM,2,3,2,3,3,5,0,0,0.3161,"orders (o_orderpriority, o_orderstatus)",1.0000,0.8639,45.2020
+T20,BEAM,2,5,2,3,3,5,0,0,0.3161,"orders (o_orderpriority, o_orderstatus)",1.0000,0.8604,45.2221
+T20,BEAM,2,10,2,3,3,5,0,0,0.3161,"orders (o_orderpriority, o_orderstatus)",1.0000,0.7110,43.6841
+T20,BEAM,4,3,2,3,3,5,0,0,0.3161,"orders (o_orderpriority, o_orderstatus)",1.0000,0.7652,42.6329
+T20,BEAM,4,5,2,3,3,5,0,0,0.3161,"orders (o_orderpriority, o_orderstatus)",1.0000,0.5408,42.7160
+T20,BEAM,4,10,2,3,3,5,0,0,0.3161,"orders (o_orderpriority, o_orderstatus)",1.0000,0.6246,40.2471
+T20,BEAM,8,3,2,3,3,5,0,0,0.3161,"orders (o_orderpriority, o_orderstatus)",1.0000,0.4631,39.1092
+T20,BEAM,8,5,2,3,3,5,0,0,0.3161,"orders (o_orderpriority, o_orderstatus)",1.0000,0.4274,41.5732
+T20,BEAM,8,10,2,3,3,5,0,0,0.3161,"orders (o_orderpriority, o_orderstatus)",1.0000,0.5266,40.5310
+T21,FULL,0,0,2,4,4,6,0,0,0.3189,"orders (o_orderpriority, o_orderstatus)",,0.1477,50.5724
+T21,SINGLE,0,0,2,2,2,4,0,0,0.1980,orders (o_orderpriority),0.6209,0.1396,29.2605
+T21,BEAM,2,3,2,3,3,5,0,0,0.3189,"orders (o_orderpriority, o_orderstatus)",1.0000,0.3977,41.4078
+T21,BEAM,2,5,2,3,3,5,0,0,0.3189,"orders (o_orderpriority, o_orderstatus)",1.0000,0.4604,39.0851
+T21,BEAM,2,10,2,3,3,5,0,0,0.3189,"orders (o_orderpriority, o_orderstatus)",1.0000,0.5587,42.4329
+T21,BEAM,4,3,2,3,3,5,0,0,0.3189,"orders (o_orderpriority, o_orderstatus)",1.0000,0.6979,41.3117
+T21,BEAM,4,5,2,3,3,5,0,0,0.3189,"orders (o_orderpriority, o_orderstatus)",1.0000,0.5622,40.5752
+T21,BEAM,4,10,2,3,3,5,0,0,0.3189,"orders (o_orderpriority, o_orderstatus)",1.0000,0.4874,41.9293
+T21,BEAM,8,3,2,3,3,5,0,0,0.3189,"orders (o_orderpriority, o_orderstatus)",1.0000,0.4641,41.3517
+T21,BEAM,8,5,2,3,3,5,0,0,0.3189,"orders (o_orderpriority, o_orderstatus)",1.0000,0.4228,41.4465
+T21,BEAM,8,10,2,3,3,5,0,0,0.3189,"orders (o_orderpriority, o_orderstatus)",1.0000,0.7215,46.1367
+T22,FULL,0,0,2,4,4,6,0,0,0.8643,orders (o_custkey),,0.2015,58.1543
+T22,SINGLE,0,0,2,2,2,4,0,0,0.8643,orders (o_custkey),1.0000,0.1626,31.8128
+T22,BEAM,2,3,2,4,3,5,0,1,0.8643,orders (o_custkey),1.0000,0.7287,39.6163
+T22,BEAM,2,5,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.4831,51.6284
+T22,BEAM,2,10,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.5555,56.8617
+T22,BEAM,4,3,2,4,3,5,0,1,0.8643,orders (o_custkey),1.0000,0.8114,47.6441
+T22,BEAM,4,5,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.7909,50.7023
+T22,BEAM,4,10,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.6953,51.7779
+T22,BEAM,8,3,2,4,3,5,0,1,0.8643,orders (o_custkey),1.0000,0.6922,41.3566
+T22,BEAM,8,5,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.7565,55.2795
+T22,BEAM,8,10,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.6912,52.4537
+T23,FULL,0,0,2,4,4,6,0,0,0.8643,orders (o_custkey),,0.2257,53.7895
+T23,SINGLE,0,0,2,2,2,4,0,0,0.8643,orders (o_custkey),1.0000,0.1652,29.8661
+T23,BEAM,2,3,2,4,3,5,0,1,0.8643,orders (o_custkey),1.0000,0.6289,44.5318
+T23,BEAM,2,5,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.6724,51.8495
+T23,BEAM,2,10,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.4967,54.2969
+T23,BEAM,4,3,2,4,3,5,0,1,0.8643,orders (o_custkey),1.0000,0.9870,48.0912
+T23,BEAM,4,5,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.9598,61.7327
+T23,BEAM,4,10,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.7977,55.4246
+T23,BEAM,8,3,2,4,3,5,0,1,0.8643,orders (o_custkey),1.0000,0.6214,43.6530
+T23,BEAM,8,5,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.8045,53.4263
+T23,BEAM,8,10,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.9031,55.8650
+T24,FULL,0,0,2,4,4,6,0,0,0.8643,orders (o_custkey),,0.2024,59.4707
+T24,SINGLE,0,0,2,2,2,4,0,0,0.8643,orders (o_custkey),1.0000,0.1662,36.2358
+T24,BEAM,2,3,2,4,3,5,0,1,0.8643,orders (o_custkey),1.0000,0.8286,48.0368
+T24,BEAM,2,5,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.5803,64.0110
+T24,BEAM,2,10,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.9418,58.5016
+T24,BEAM,4,3,2,4,3,5,0,1,0.8643,orders (o_custkey),1.0000,0.7681,39.8561
+T24,BEAM,4,5,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.6025,49.3656
+T24,BEAM,4,10,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.7409,52.5864
+T24,BEAM,8,3,2,4,3,5,0,1,0.8643,orders (o_custkey),1.0000,0.7039,43.0836
+T24,BEAM,8,5,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.5013,51.9897
+T24,BEAM,8,10,2,4,4,6,0,0,0.8643,orders (o_custkey),1.0000,0.8505,54.7588
+T25,FULL,0,0,2,3,3,5,0,0,0.5463,"orders (o_orderdate, o_orderkey)",,0.1233,51.4449
+T25,SINGLE,0,0,2,1,1,3,0,0,0.4997,orders (o_orderdate),0.9146,0.1828,23.4890
+T25,BEAM,2,3,2,3,3,5,0,0,0.5463,"orders (o_orderdate, o_orderkey)",1.0000,0.7920,44.9879
+T25,BEAM,2,5,2,3,3,5,0,0,0.5463,"orders (o_orderdate, o_orderkey)",1.0000,0.6426,46.5811
+T25,BEAM,2,10,2,3,3,5,0,0,0.5463,"orders (o_orderdate, o_orderkey)",1.0000,0.7691,42.0946
+T25,BEAM,4,3,2,3,3,5,0,0,0.5463,"orders (o_orderdate, o_orderkey)",1.0000,0.4609,43.9172
+T25,BEAM,4,5,2,3,3,5,0,0,0.5463,"orders (o_orderdate, o_orderkey)",1.0000,0.6450,42.5914
+T25,BEAM,4,10,2,3,3,5,0,0,0.5463,"orders (o_orderdate, o_orderkey)",1.0000,0.4754,41.2412
+T25,BEAM,8,3,2,3,3,5,0,0,0.5463,"orders (o_orderdate, o_orderkey)",1.0000,0.6736,42.1725
+T25,BEAM,8,5,2,3,3,5,0,0,0.5463,"orders (o_orderdate, o_orderkey)",1.0000,1.2153,42.8879
+T25,BEAM,8,10,2,3,3,5,0,0,0.5463,"orders (o_orderdate, o_orderkey)",1.0000,0.3900,41.8034
+T26,FULL,0,0,2,3,3,5,0,0,0.2752,orders (o_orderdate),,0.1421,47.4954
+T26,SINGLE,0,0,2,1,1,3,0,0,0.2752,orders (o_orderdate),1.0000,0.2397,21.1027
+T26,BEAM,2,3,2,3,3,5,0,0,0.2752,orders (o_orderdate),1.0000,0.4269,42.0683
+T26,BEAM,2,5,2,3,3,5,0,0,0.2752,orders (o_orderdate),1.0000,0.5265,40.8489
+T26,BEAM,2,10,2,3,3,5,0,0,0.2752,orders (o_orderdate),1.0000,0.8432,41.5396
+T26,BEAM,4,3,2,3,3,5,0,0,0.2752,orders (o_orderdate),1.0000,0.4013,40.6842
+T26,BEAM,4,5,2,3,3,5,0,0,0.2752,orders (o_orderdate),1.0000,0.5330,43.8978
+T26,BEAM,4,10,2,3,3,5,0,0,0.2752,orders (o_orderdate),1.0000,0.7067,44.2620
+T26,BEAM,8,3,2,3,3,5,0,0,0.2752,orders (o_orderdate),1.0000,0.4047,40.8578
+T26,BEAM,8,5,2,3,3,5,0,0,0.2752,orders (o_orderdate),1.0000,0.3919,42.0225
+T26,BEAM,8,10,2,3,3,5,0,0,0.2752,orders (o_orderdate),1.0000,0.3787,42.3351
+T27,FULL,0,0,2,3,3,5,0,0,0.1163,"orders (o_orderdate, o_orderkey)",,0.1265,46.0579
+T27,SINGLE,0,0,2,1,1,3,0,0,0.0161,orders (o_orderdate),0.1383,0.1466,22.1161
+T27,BEAM,2,3,2,3,3,5,0,0,0.1163,"orders (o_orderdate, o_orderkey)",1.0000,0.4445,45.5105
+T27,BEAM,2,5,2,3,3,5,0,0,0.1163,"orders (o_orderdate, o_orderkey)",1.0000,0.3696,47.8737
+T27,BEAM,2,10,2,3,3,5,0,0,0.1163,"orders (o_orderdate, o_orderkey)",1.0000,0.3913,46.7713
+T27,BEAM,4,3,2,3,3,5,0,0,0.1163,"orders (o_orderdate, o_orderkey)",1.0000,0.4329,44.2273
+T27,BEAM,4,5,2,3,3,5,0,0,0.1163,"orders (o_orderdate, o_orderkey)",1.0000,0.4660,44.5654
+T27,BEAM,4,10,2,3,3,5,0,0,0.1163,"orders (o_orderdate, o_orderkey)",1.0000,0.4314,42.3329
+T27,BEAM,8,3,2,3,3,5,0,0,0.1163,"orders (o_orderdate, o_orderkey)",1.0000,0.3804,44.6169
+T27,BEAM,8,5,2,3,3,5,0,0,0.1163,"orders (o_orderdate, o_orderkey)",1.0000,0.3893,46.9377
+T27,BEAM,8,10,2,3,3,5,0,0,0.1163,"orders (o_orderdate, o_orderkey)",1.0000,0.5509,41.6330
+T28,FULL,0,0,2,4,4,6,0,0,0.9999,"lineitem (l_partkey, l_quantity)",,0.1662,53.5026
+T28,SINGLE,0,0,2,2,2,4,0,0,0.9992,lineitem (l_partkey),0.9993,0.3665,30.3526
+T28,BEAM,2,3,2,4,3,5,0,1,0.9999,"lineitem (l_partkey, l_quantity)",1.0000,0.4848,41.0360
+T28,BEAM,2,5,2,4,4,6,0,0,0.9999,"lineitem (l_partkey, l_quantity)",1.0000,0.3898,50.9060
+T28,BEAM,2,10,2,4,4,6,0,0,0.9999,"lineitem (l_partkey, l_quantity)",1.0000,0.3635,51.5157
+T28,BEAM,4,3,2,4,3,5,0,1,0.9999,"lineitem (l_partkey, l_quantity)",1.0000,0.3707,40.8517
+T28,BEAM,4,5,2,4,4,6,0,0,0.9999,"lineitem (l_partkey, l_quantity)",1.0000,0.3853,51.4722
+T28,BEAM,4,10,2,4,4,6,0,0,0.9999,"lineitem (l_partkey, l_quantity)",1.0000,0.4966,48.2955
+T28,BEAM,8,3,2,4,3,5,0,1,0.9999,"lineitem (l_partkey, l_quantity)",1.0000,0.3915,37.8639
+T28,BEAM,8,5,2,4,4,6,0,0,0.9999,"lineitem (l_partkey, l_quantity)",1.0000,0.7396,49.6631
+T28,BEAM,8,10,2,4,4,6,0,0,0.9999,"lineitem (l_partkey, l_quantity)",1.0000,0.3813,50.5463
+T29,FULL,0,0,2,4,4,6,0,0,0.9996,"lineitem (l_partkey, l_quantity)",,0.1634,52.0051
+T29,SINGLE,0,0,2,2,2,4,0,0,0.9992,lineitem (l_partkey),0.9996,0.1862,29.1297
+T29,BEAM,2,3,2,4,3,5,0,1,0.9996,"lineitem (l_partkey, l_quantity)",1.0000,0.3660,40.1997
+T29,BEAM,2,5,2,4,4,6,0,0,0.9996,"lineitem (l_partkey, l_quantity)",1.0000,0.4038,49.2069
+T29,BEAM,2,10,2,4,4,6,0,0,0.9996,"lineitem (l_partkey, l_quantity)",1.0000,0.4522,51.0274
+T29,BEAM,4,3,2,4,3,5,0,1,0.9996,"lineitem (l_partkey, l_quantity)",1.0000,0.4845,39.7083
+T29,BEAM,4,5,2,4,4,6,0,0,0.9996,"lineitem (l_partkey, l_quantity)",1.0000,0.8535,48.7051
+T29,BEAM,4,10,2,4,4,6,0,0,0.9996,"lineitem (l_partkey, l_quantity)",1.0000,0.3631,48.3011
+T29,BEAM,8,3,2,4,3,5,0,1,0.9996,"lineitem (l_partkey, l_quantity)",1.0000,0.3547,39.2872
+T29,BEAM,8,5,2,4,4,6,0,0,0.9996,"lineitem (l_partkey, l_quantity)",1.0000,0.3598,54.0826
+T29,BEAM,8,10,2,4,4,6,0,0,0.9996,"lineitem (l_partkey, l_quantity)",1.0000,0.3772,50.6706
+T30,FULL,0,0,2,4,4,6,0,0,0.9992,lineitem (l_partkey),,0.1341,54.3998
+T30,SINGLE,0,0,2,2,2,4,0,0,0.9992,lineitem (l_partkey),1.0000,0.1422,31.3956
+T30,BEAM,2,3,2,4,3,5,0,1,0.9992,lineitem (l_partkey),1.0000,0.3770,41.5363
+T30,BEAM,2,5,2,4,4,6,0,0,0.9992,lineitem (l_partkey),1.0000,0.5050,53.9201
+T30,BEAM,2,10,2,4,4,6,0,0,0.9992,lineitem (l_partkey),1.0000,0.3868,50.8691
+T30,BEAM,4,3,2,4,3,5,0,1,0.9992,lineitem (l_partkey),1.0000,0.3442,40.2455
+T30,BEAM,4,5,2,4,4,6,0,0,0.9992,lineitem (l_partkey),1.0000,0.6495,54.0390
+T30,BEAM,4,10,2,4,4,6,0,0,0.9992,lineitem (l_partkey),1.0000,0.3572,52.0246
+T30,BEAM,8,3,2,4,3,5,0,1,0.9992,lineitem (l_partkey),1.0000,0.3979,46.4212
+T30,BEAM,8,5,2,4,4,6,0,0,0.9992,lineitem (l_partkey),1.0000,0.4340,55.8461
+T30,BEAM,8,10,2,4,4,6,0,0,0.9992,lineitem (l_partkey),1.0000,0.9064,59.2288
+T31,FULL,0,0,1,1,1,3,0,0,0.9946,orders (o_totalprice),,0.0761,21.4537
+T31,SINGLE,0,0,1,1,1,3,0,0,0.9946,orders (o_totalprice),1.0000,0.1773,19.2882
+T31,BEAM,2,3,1,1,1,3,0,0,0.9946,orders (o_totalprice),1.0000,0.2720,20.3394
+T31,BEAM,2,5,1,1,1,3,0,0,0.9946,orders (o_totalprice),1.0000,0.2560,21.1864
+T31,BEAM,2,10,1,1,1,3,0,0,0.9946,orders (o_totalprice),1.0000,0.3319,18.8850
+T31,BEAM,4,3,1,1,1,3,0,0,0.9946,orders (o_totalprice),1.0000,0.2245,19.5435
+T31,BEAM,4,5,1,1,1,3,0,0,0.9946,orders (o_totalprice),1.0000,0.2164,19.5612
+T31,BEAM,4,10,1,1,1,3,0,0,0.9946,orders (o_totalprice),1.0000,0.2326,19.0630
+T31,BEAM,8,3,1,1,1,3,0,0,0.9946,orders (o_totalprice),1.0000,0.2200,18.1485
+T31,BEAM,8,5,1,1,1,3,0,0,0.9946,orders (o_totalprice),1.0000,0.3064,21.3042
+T31,BEAM,8,10,1,1,1,3,0,0,0.9946,orders (o_totalprice),1.0000,0.2308,19.5911
+T32,FULL,0,0,1,1,1,3,0,0,0.9995,orders (o_totalprice),,0.0592,18.9557
+T32,SINGLE,0,0,1,1,1,3,0,0,0.9995,orders (o_totalprice),1.0000,0.1098,19.2817
+T32,BEAM,2,3,1,1,1,3,0,0,0.9995,orders (o_totalprice),1.0000,0.2162,18.7024
+T32,BEAM,2,5,1,1,1,3,0,0,0.9995,orders (o_totalprice),1.0000,0.2462,18.4810
+T32,BEAM,2,10,1,1,1,3,0,0,0.9995,orders (o_totalprice),1.0000,0.2228,17.3141
+T32,BEAM,4,3,1,1,1,3,0,0,0.9995,orders (o_totalprice),1.0000,0.2426,18.1042
+T32,BEAM,4,5,1,1,1,3,0,0,0.9995,orders (o_totalprice),1.0000,0.2100,18.5395
+T32,BEAM,4,10,1,1,1,3,0,0,0.9995,orders (o_totalprice),1.0000,0.2181,19.2473
+T32,BEAM,8,3,1,1,1,3,0,0,0.9995,orders (o_totalprice),1.0000,0.2052,16.9561
+T32,BEAM,8,5,1,1,1,3,0,0,0.9995,orders (o_totalprice),1.0000,0.2376,18.3984
+T32,BEAM,8,10,1,1,1,3,0,0,0.9995,orders (o_totalprice),1.0000,0.2349,17.6071
+T33,FULL,0,0,1,1,1,3,0,0,0.9999,orders (o_totalprice),,0.0649,18.4857
+T33,SINGLE,0,0,1,1,1,3,0,0,0.9999,orders (o_totalprice),1.0000,0.0908,18.3602
+T33,BEAM,2,3,1,1,1,3,0,0,0.9999,orders (o_totalprice),1.0000,0.1994,18.8497
+T33,BEAM,2,5,1,1,1,3,0,0,0.9999,orders (o_totalprice),1.0000,0.2590,17.4186
+T33,BEAM,2,10,1,1,1,3,0,0,0.9999,orders (o_totalprice),1.0000,0.2326,18.3880
+T33,BEAM,4,3,1,1,1,3,0,0,0.9999,orders (o_totalprice),1.0000,0.2413,18.1648
+T33,BEAM,4,5,1,1,1,3,0,0,0.9999,orders (o_totalprice),1.0000,0.2264,18.1119
+T33,BEAM,4,10,1,1,1,3,0,0,0.9999,orders (o_totalprice),1.0000,0.2144,18.4505
+T33,BEAM,8,3,1,1,1,3,0,0,0.9999,orders (o_totalprice),1.0000,0.2726,17.5520
+T33,BEAM,8,5,1,1,1,3,0,0,0.9999,orders (o_totalprice),1.0000,0.2105,17.4792
+T33,BEAM,8,10,1,1,1,3,0,0,0.9999,orders (o_totalprice),1.0000,0.2157,17.3290
+T34,FULL,0,0,4,64,64,66,0,0,0.9985,"orders (o_orderstatus, o_orderpriority, o_totalprice DESC)",,1.1026,666.9144
+T34,SINGLE,0,0,4,4,4,6,0,0,0.9936,orders (o_totalprice DESC),0.9951,0.2376,48.7190
+T34,BEAM,2,3,4,7,3,5,16,4,0.9984,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",0.9999,1.0202,37.9607
+T34,BEAM,2,5,4,7,5,7,16,2,0.9984,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",0.9999,0.7348,57.8073
+T34,BEAM,2,10,4,7,7,9,16,0,0.9984,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",0.9999,1.1661,77.9373
+T34,BEAM,4,3,4,13,3,5,16,10,0.9984,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",0.9999,1.0032,39.9678
+T34,BEAM,4,5,4,13,5,7,16,8,0.9984,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",0.9999,0.9677,58.3090
+T34,BEAM,4,10,4,13,10,12,16,3,0.9984,"orders (o_orderstatus, o_totalprice DESC, o_orderpriority)",1.0000,0.9472,108.2584
+T34,BEAM,8,3,4,21,3,5,14,18,0.9984,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",0.9999,1.4677,38.5598
+T34,BEAM,8,5,4,21,5,7,14,16,0.9984,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",0.9999,1.2430,63.1163
+T34,BEAM,8,10,4,21,10,12,14,11,0.9984,"orders (o_orderstatus, o_totalprice DESC, o_orderpriority)",1.0000,1.4241,113.9447
+T35,FULL,0,0,4,64,64,66,0,0,0.9998,"orders (o_orderstatus, o_orderpriority, o_totalprice DESC)",,0.8666,651.5383
+T35,SINGLE,0,0,4,4,4,6,0,0,0.9997,orders (o_totalprice DESC),0.9999,0.2288,49.0982
+T35,BEAM,2,3,4,7,3,5,16,4,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,0.9015,38.1190
+T35,BEAM,2,5,4,7,5,7,16,2,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,0.8702,67.5981
+T35,BEAM,2,10,4,7,7,9,16,0,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,0.9039,86.1379
+T35,BEAM,4,3,4,13,3,5,16,10,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,0.9516,38.8684
+T35,BEAM,4,5,4,13,5,7,16,8,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,1.0320,59.1332
+T35,BEAM,4,10,4,13,10,12,16,3,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,1.2210,115.4596
+T35,BEAM,8,3,4,21,3,5,14,18,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,1.7315,46.2803
+T35,BEAM,8,5,4,21,5,7,14,16,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,1.9707,63.7816
+T35,BEAM,8,10,4,21,10,12,14,11,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,1.5787,118.0786
+T36,FULL,0,0,4,64,64,66,0,0,0.9998,"orders (o_orderstatus, o_orderpriority, o_totalprice DESC)",,0.8396,660.1719
+T36,SINGLE,0,0,4,4,4,6,0,0,0.9997,orders (o_totalprice DESC),0.9999,0.1863,51.6812
+T36,BEAM,2,3,4,7,3,5,16,4,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,1.0767,40.9504
+T36,BEAM,2,5,4,7,5,7,16,2,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,0.9518,60.5856
+T36,BEAM,2,10,4,7,7,9,16,0,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,0.8175,80.0399
+T36,BEAM,4,3,4,13,3,5,16,10,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,0.8173,38.6929
+T36,BEAM,4,5,4,13,5,7,16,8,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,1.0372,71.9112
+T36,BEAM,4,10,4,13,10,12,16,3,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,0.8727,115.1075
+T36,BEAM,8,3,4,21,3,5,14,18,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,1.1566,41.9042
+T36,BEAM,8,5,4,21,5,7,14,16,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,1.1358,61.7798
+T36,BEAM,8,10,4,21,10,12,14,11,0.9997,"orders (o_orderpriority, o_orderstatus, o_totalprice DESC)",1.0000,1.0442,113.6986

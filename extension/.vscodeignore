@@ -1,0 +1,5 @@
+# The package holds only package.json, README.md and dist/ (extension, engine and runtime).
+**
+!package.json
+!README.md
+!dist/**

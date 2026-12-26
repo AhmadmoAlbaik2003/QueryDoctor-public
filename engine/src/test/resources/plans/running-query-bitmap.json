@@ -1,0 +1,60 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 1299.05,
+      "Total Cost": 1299.10,
+      "Plan Rows": 20,
+      "Plan Width": 22,
+      "Disabled": false,
+      "Plans": [
+        {
+          "Node Type": "Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 1299.05,
+          "Total Cost": 1304.53,
+          "Plan Rows": 2194,
+          "Plan Width": 22,
+          "Disabled": false,
+          "Sort Key": ["created_at DESC"],
+          "Plans": [
+            {
+              "Node Type": "Bitmap Heap Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "orders",
+              "Alias": "orders",
+              "Startup Cost": 170.51,
+              "Total Cost": 1240.67,
+              "Plan Rows": 2194,
+              "Plan Width": 22,
+              "Disabled": false,
+              "Recheck Cond": "(customer_id = 128)",
+              "Filter": "((created_at >= '2026-01-01 00:00:00+00'::timestamp with time zone) AND (status = 'PAID'::text))",
+              "Plans": [
+                {
+                  "Node Type": "Bitmap Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Index Name": "<13576>btree_orders_customer_id",
+                  "Startup Cost": 0.00,
+                  "Total Cost": 169.97,
+                  "Plan Rows": 7723,
+                  "Plan Width": 0,
+                  "Disabled": false,
+                  "Index Cond": "(customer_id = 128)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

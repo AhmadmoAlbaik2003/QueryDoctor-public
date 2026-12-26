@@ -1,0 +1,18 @@
+statement,index,predicted_reduction,real_cost_reduction,measured_reduction,median_without_ms,iqr_without_ms,median_with_ms,iqr_with_ms,index_used,direction_agrees,slowdown,clear_slowdown,confidence
+H03,"lineitem (l_orderkey, l_shipdate)",0.1871,0.0577,0.3975,425.9905,30.3077,256.6639,8.8760,true,true,false,false,HIGH
+H04,"orders (o_orderpriority, o_orderdate)",0.9429,0.9466,0.7749,70.0435,3.5140,15.7658,3.2420,true,true,false,false,HIGH
+H04,orders (o_orderdate),0.2635,0.2730,-0.4047,68.8999,1.7556,96.7861,4.5046,true,false,true,true,LOW
+H05,"orders (o_custkey, o_orderdate)",0.2274,0.1872,-0.1337,270.0268,25.7488,306.1182,14.4844,true,false,true,true,LOW
+H05,"customer (c_nationkey, c_custkey)",0.0294,0.0300,0.0498,267.6393,9.4731,254.3103,10.2059,true,true,false,false,MEDIUM
+H08,"lineitem (l_partkey, l_orderkey, l_suppkey)",0.3927,0.3911,0.2746,361.8280,22.8712,262.4734,25.5829,true,true,false,false,HIGH
+H08,"orders (o_custkey, o_orderdate)",0.1861,0.1527,-0.5116,356.2715,19.0274,538.5464,33.4281,true,false,true,true,LOW
+H11,partsupp (ps_suppkey),0.8349,0.8389,0.5031,68.5349,5.3598,34.0555,1.6212,true,true,false,false,HIGH
+H14,lineitem (l_shipdate),0.2539,0.2576,-1.0473,337.8276,29.7502,691.6268,23.8492,true,false,true,true,LOW
+H14,"lineitem (l_shipdate, l_partkey)",0.2525,0.2540,-1.0566,336.0573,20.5795,691.1243,18.3939,true,false,true,true,LOW
+H15,lineitem (l_shipdate),0.0264,0.0361,0.0538,476.8872,11.9694,451.2243,29.4154,true,true,false,false,MEDIUM
+H15,"lineitem (l_shipdate, l_suppkey)",0.0229,0.0272,0.0551,503.2460,41.3222,475.5287,37.7798,true,true,false,false,HIGH
+H17,lineitem (l_partkey),0.8879,0.8877,0.8817,248.0527,6.9143,29.3553,1.4963,true,true,false,false,HIGH
+H17,"part (p_brand, p_container)",0.0306,0.0306,0.0225,222.4294,6.0803,217.4257,9.2991,true,true,false,false,MEDIUM
+H18,"orders (o_totalprice DESC, o_orderdate)",0.9996,0.9996,0.9932,219.9141,9.3567,1.4944,0.4341,true,true,false,false,HIGH
+H20,supplier (s_nationkey),0.2821,0.2921,0.2304,1.8779,0.1990,1.4452,0.1284,true,true,false,false,HIGH
+H21,"lineitem (l_suppkey, l_orderkey)",0.6609,0.6607,0.4165,397.7422,23.2439,232.0691,19.6188,true,true,false,false,HIGH

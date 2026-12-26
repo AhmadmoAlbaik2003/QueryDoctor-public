@@ -1,0 +1,97 @@
+Completed
+ An index on orders (customer_id, status, created_at DESC) lowers the estimated cost by 98.8%.
+ PostgreSQL 18.7, HypoPG 1.4.6
+ SELECT id, total_amount, created_at
+FROM orders
+WHERE customer_id = 128
+ AND status = 'PAID'
+ AND created_at &#62;= TIMESTAMPTZ '2026-01-01 00:00:00+00'
+ORDER BY created_at DESC
+LIMIT 20
+ Suggested indexes
+ No real index was built. Each one was tried alone as a hypothetical index: the PostgreSQL extension HypoPG lets the planner calculate as if the index existed. Costs are estimates in units of the planner, not run times. These are alternatives, best first. Usually one of them is enough. To measure one on a test copy, run "QueryDoctor: Benchmark a Suggested Index on a Test Database". 10 more possible indexes were not tested. To test more, raise the setting "Planner Call Budget" of QueryDoctor.
+ CREATE INDEX ON orders (customer_id, status, created_at DESC); Copy 
+ Estimated cost
+ 2,745.59 → 33.86
+ Lower by
+ 98.8%
+ Estimated size
+ 4.7 MB
+ customer_id is compared with =; status is compared with =; created_at has a range condition and gives the ORDER BY order. Related findings: Sort before LIMIT, Whole table read for a few rows.
+ Evidence E2 of 3: tested with a hypothetical index. Confidence: medium. Only a benchmark with the real index (E3) can make it high.
+ No index contains customer_id, status, created_at yet. Updates of these columns will become slower, because PostgreSQL must then change the indexes too (no HOT update).
+ CREATE INDEX ON orders (customer_id, created_at DESC); Copy 
+ Estimated cost
+ 2,745.59 → 34.35
+ Lower by
+ 98.7%
+ Estimated size
+ 3.9 MB
+ customer_id is compared with =; created_at has a range condition and gives the ORDER BY order. Related findings: Sort before LIMIT, Whole table read for a few rows.
+ Evidence E2 of 3: tested with a hypothetical index. Confidence: medium. Only a benchmark with the real index (E3) can make it high.
+ No index contains customer_id, created_at yet. Updates of these columns will become slower, because PostgreSQL must then change the indexes too (no HOT update).
+ CREATE INDEX ON orders (status, created_at DESC); Copy 
+ Estimated cost
+ 2,745.59 → 40.22
+ Lower by
+ 98.5%
+ Estimated size
+ 3.6 MB
+ status is compared with =; created_at has a range condition and gives the ORDER BY order. Related findings: Sort before LIMIT, Whole table read for a few rows.
+ Evidence E2 of 3: tested with a hypothetical index. Confidence: medium. Only a benchmark with the real index (E3) can make it high.
+ No index contains status, created_at yet. Updates of these columns will become slower, because PostgreSQL must then change the indexes too (no HOT update).
+ Findings
+ Sort before LIMIT
+ About 2,275 rows are sorted by created_at DESC to return 20. An index in this order may avoid the sort.
+ created_at 
+ Rule SortUnderLimit, plan step Limit › Sort
+ Whole table read for a few rows
+ PostgreSQL reads all of orders (about 100,000 rows) to keep about 2,275. An index on the filtered columns may avoid that, unless the estimate is wrong.
+ customer_id = 128 
+ status = 'PAID' 
+ created_at &#62;= TIMESTAMPTZ '2026-01-01 00:00:00+00' 
+ Rule SeqScanSelectiveFilter, plan step Limit › Sort › Seq Scan
+ Current plan, estimated
+ The cost of a step includes the steps below it. A Limit can cost less than the step below it, because it stops that step early. A Seq Scan reads the whole table.
+ Step
+ Total cost
+ Estimated rows
+ Limit 
+ 2,745.59
+ 20
+ Sort 
+ 2,751.22
+ 2,275
+ Seq Scan on orders 
+ 2,685.00
+ 2,275
+ Keep in mind
+ Costs are planner estimates, not run times.
+ Gains within 2 percentage points of each other count as equal. Among these, the index whose columns fit the conditions better comes first, even if it is larger.
+ Only this statement was looked at. Other queries and the cost of writes also matter for the decision.
+ 12 indexes not suggested, with reasons
+ orders (customer_id, status, created_at) Works the same for this query as (customer_id, status, created_at DESC).
+ orders (status, customer_id) Works the same for this query as (customer_id, status).
+ orders (customer_id, status) Other keys with as many columns fit the query better.
+ orders (created_at DESC) Not tested, because the limit of 3 indexes per query was reached.
+ orders (customer_id, created_at DESC, status) Not tested, because the limit of 3 indexes per query was reached.
+ orders (status, created_at DESC, customer_id) Not tested, because the limit of 3 indexes per query was reached.
+ orders (created_at DESC, customer_id) Not tested, because the limit of 3 indexes per query was reached.
+ orders (created_at DESC, status) Not tested, because the limit of 3 indexes per query was reached.
+ orders (created_at DESC, customer_id, status) Not tested, because the limit of 3 indexes per query was reached.
+ orders (created_at DESC, status, customer_id) Not tested, because the limit of 3 indexes per query was reached.
+ orders (customer_id) Not tested, because the limit of 3 indexes per query was reached.
+ orders (status) Not tested, because the limit of 3 indexes per query was reached.
+ Time and effort
+ 6 plans requested from PostgreSQL, 577 ms in total.
+ checking the statement: 91.7 ms
+ checking the conditions: 2.1 ms
+ connecting: 286.7 ms
+ reading tables and indexes: 47.2 ms
+ asking for the plan: 9.2 ms
+ looking for problems: 8.1 ms
+ searching for indexes: 39.3 ms
+ choosing which indexes to test: 16.1 ms
+ testing indexes: 66.6 ms
+ ranking: 3.3 ms
+ writing the report: 6.7 ms

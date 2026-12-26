@@ -1,0 +1,20 @@
+# Copy .env.example to .env first. Reachable from this computer only.
+services:
+  db:
+    build: .
+    image: querydoctor-db:18
+    container_name: querydoctor-db
+    ports: ["127.0.0.1:5433:5432"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+      QD_READER_PASSWORD: ${QD_READER_PASSWORD:?copy .env.example to .env}
+      QD_BENCH_PASSWORD: ${QD_BENCH_PASSWORD:-}
+    shm_size: 512mb
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      # TCP, not the socket: the server used during seeding listens only on the socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 5s
+      start_period: 10m
+volumes:
+  pgdata:

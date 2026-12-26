@@ -1,0 +1,485 @@
+statement,method,beam_width,budget,usable_columns,pool,tested,planner_calls,search_limit_dropped,budget_dropped,best_reduction,best_index,share_of_full,generate_ms,test_ms
+S01,FULL,0,0,1,1,1,3,0,0,0.9863,orders (customer_id),,21.1019,80.6298
+S01,SINGLE,0,0,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,1.3755,55.9648
+S01,BEAM,2,3,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,55.7991,52.5181
+S01,BEAM,2,5,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,5.2457,48.7824
+S01,BEAM,2,10,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,2.7330,38.1294
+S01,BEAM,4,3,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,2.4678,36.4493
+S01,BEAM,4,5,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,2.2271,33.7329
+S01,BEAM,4,10,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,3.1423,37.5845
+S01,BEAM,8,3,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,2.3343,34.4289
+S01,BEAM,8,5,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,1.6932,38.8678
+S01,BEAM,8,10,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,2.1407,32.1104
+S02,FULL,0,0,1,1,1,3,0,0,0.9863,orders (customer_id),,1.1590,40.8250
+S02,SINGLE,0,0,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,1.1447,44.1673
+S02,BEAM,2,3,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,2.8764,34.2339
+S02,BEAM,2,5,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,1.8921,48.9934
+S02,BEAM,2,10,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,2.0756,45.8126
+S02,BEAM,4,3,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,2.5168,42.9702
+S02,BEAM,4,5,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,2.1976,45.2640
+S02,BEAM,4,10,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,2.1193,52.1298
+S02,BEAM,8,3,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,2.3629,40.1461
+S02,BEAM,8,5,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,1.4826,32.3895
+S02,BEAM,8,10,1,1,1,3,0,0,0.9863,orders (customer_id),1.0000,1.7936,37.8857
+S03,FULL,0,0,1,1,1,3,0,0,0.4495,orders (customer_id),,0.5327,48.4271
+S03,SINGLE,0,0,1,1,1,3,0,0,0.4495,orders (customer_id),1.0000,0.8238,44.6042
+S03,BEAM,2,3,1,1,1,3,0,0,0.4495,orders (customer_id),1.0000,2.1620,43.2518
+S03,BEAM,2,5,1,1,1,3,0,0,0.4495,orders (customer_id),1.0000,2.3001,37.2769
+S03,BEAM,2,10,1,1,1,3,0,0,0.4495,orders (customer_id),1.0000,1.7604,53.8384
+S03,BEAM,4,3,1,1,1,3,0,0,0.4495,orders (customer_id),1.0000,2.0543,37.9800
+S03,BEAM,4,5,1,1,1,3,0,0,0.4495,orders (customer_id),1.0000,1.5025,36.6725
+S03,BEAM,4,10,1,1,1,3,0,0,0.4495,orders (customer_id),1.0000,2.0070,33.6513
+S03,BEAM,8,3,1,1,1,3,0,0,0.4495,orders (customer_id),1.0000,1.8776,34.2417
+S03,BEAM,8,5,1,1,1,3,0,0,0.4495,orders (customer_id),1.0000,2.6141,36.8562
+S03,BEAM,8,10,1,1,1,3,0,0,0.4495,orders (customer_id),1.0000,1.8832,39.5464
+S04,FULL,0,0,2,4,4,6,0,0,0.9925,"orders (status, customer_id)",,1.5851,124.9485
+S04,SINGLE,0,0,2,2,2,4,0,0,0.9872,orders (customer_id),0.9946,1.0828,64.3738
+S04,BEAM,2,3,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,4.4977,67.6652
+S04,BEAM,2,5,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,3.3099,70.5476
+S04,BEAM,2,10,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,3.6401,72.0069
+S04,BEAM,4,3,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,4.4578,75.6527
+S04,BEAM,4,5,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,3.9102,73.9492
+S04,BEAM,4,10,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,3.0619,77.2007
+S04,BEAM,8,3,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,3.4904,80.1110
+S04,BEAM,8,5,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,3.3369,72.8146
+S04,BEAM,8,10,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,2.9367,76.1475
+S05,FULL,0,0,2,4,4,6,0,0,0.9925,"orders (status, customer_id)",,0.9053,83.2291
+S05,SINGLE,0,0,2,2,2,4,0,0,0.9872,orders (customer_id),0.9946,0.7396,49.6361
+S05,BEAM,2,3,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,2.6093,71.3870
+S05,BEAM,2,5,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,2.6499,71.6732
+S05,BEAM,2,10,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,2.6618,70.2949
+S05,BEAM,4,3,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,2.6807,67.7174
+S05,BEAM,4,5,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,2.9224,67.7143
+S05,BEAM,4,10,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,2.1234,58.1945
+S05,BEAM,8,3,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,1.7736,59.3485
+S05,BEAM,8,5,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,2.3383,67.8662
+S05,BEAM,8,10,2,3,3,5,0,0,0.9921,"orders (customer_id, status)",0.9996,2.4542,67.4461
+S06,FULL,0,0,2,4,4,6,0,0,0.4521,"orders (customer_id, status)",,0.9994,92.6272
+S06,SINGLE,0,0,2,2,2,4,0,0,0.4302,orders (customer_id),0.9516,0.6326,49.3174
+S06,BEAM,2,3,2,3,3,5,0,0,0.4521,"orders (customer_id, status)",1.0000,1.6653,61.2347
+S06,BEAM,2,5,2,3,3,5,0,0,0.4521,"orders (customer_id, status)",1.0000,1.7708,58.6209
+S06,BEAM,2,10,2,3,3,5,0,0,0.4521,"orders (customer_id, status)",1.0000,2.1566,66.1574
+S06,BEAM,4,3,2,3,3,5,0,0,0.4521,"orders (customer_id, status)",1.0000,1.2732,58.9143
+S06,BEAM,4,5,2,3,3,5,0,0,0.4521,"orders (customer_id, status)",1.0000,1.8937,58.1766
+S06,BEAM,4,10,2,3,3,5,0,0,0.4521,"orders (customer_id, status)",1.0000,1.9590,51.0749
+S06,BEAM,8,3,2,3,3,5,0,0,0.4521,"orders (customer_id, status)",1.0000,1.3994,68.4171
+S06,BEAM,8,5,2,3,3,5,0,0,0.4521,"orders (customer_id, status)",1.0000,1.7878,64.5766
+S06,BEAM,8,10,2,3,3,5,0,0,0.4521,"orders (customer_id, status)",1.0000,3.4178,70.8586
+S07,FULL,0,0,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",,0.6166,75.2803
+S07,SINGLE,0,0,2,1,1,3,0,0,0.9823,orders (customer_id),0.9890,0.4146,32.3874
+S07,BEAM,2,3,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,2.1847,56.4701
+S07,BEAM,2,5,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,2.3623,58.6920
+S07,BEAM,2,10,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.7171,54.7940
+S07,BEAM,4,3,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.5360,52.9793
+S07,BEAM,4,5,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.7022,52.8776
+S07,BEAM,4,10,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.7686,56.0204
+S07,BEAM,8,3,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.9457,52.4599
+S07,BEAM,8,5,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.5319,52.9365
+S07,BEAM,8,10,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.6329,58.5515
+S08,FULL,0,0,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",,0.6010,64.6334
+S08,SINGLE,0,0,2,1,1,3,0,0,0.9823,orders (customer_id),0.9890,0.4231,28.3074
+S08,BEAM,2,3,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.5839,64.9844
+S08,BEAM,2,5,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.5932,61.2767
+S08,BEAM,2,10,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.3433,54.3717
+S08,BEAM,4,3,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.3876,50.3329
+S08,BEAM,4,5,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.2185,52.7506
+S08,BEAM,4,10,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.5700,53.9086
+S08,BEAM,8,3,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.6830,52.4678
+S08,BEAM,8,5,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.6656,60.1567
+S08,BEAM,8,10,2,3,3,5,0,0,0.9932,"orders (customer_id, created_at DESC)",1.0000,1.9242,64.9899
+S09,FULL,0,0,2,3,3,5,0,0,0.0000,orders (customer_id),,0.2520,60.9319
+S09,SINGLE,0,0,2,1,1,3,0,0,0.0000,orders (customer_id),,0.4901,26.3101
+S09,BEAM,2,3,2,3,3,5,0,0,0.0000,orders (customer_id),,1.6986,60.1948
+S09,BEAM,2,5,2,3,3,5,0,0,0.0000,orders (customer_id),,1.6980,52.9144
+S09,BEAM,2,10,2,3,3,5,0,0,0.0000,orders (customer_id),,1.1920,50.6835
+S09,BEAM,4,3,2,3,3,5,0,0,0.0000,orders (customer_id),,1.4505,58.8467
+S09,BEAM,4,5,2,3,3,5,0,0,0.0000,orders (customer_id),,1.6192,54.1396
+S09,BEAM,4,10,2,3,3,5,0,0,0.0000,orders (customer_id),,1.2884,53.7897
+S09,BEAM,8,3,2,3,3,5,0,0,0.0000,orders (customer_id),,2.2697,55.1306
+S09,BEAM,8,5,2,3,3,5,0,0,0.0000,orders (customer_id),,1.2479,51.7795
+S09,BEAM,8,10,2,3,3,5,0,0,0.0000,orders (customer_id),,1.0918,45.5599
+S10,FULL,0,0,3,14,14,16,0,0,0.9964,"orders (status, customer_id, created_at DESC)",,1.3793,214.7722
+S10,SINGLE,0,0,3,2,2,4,0,0,0.9877,orders (customer_id),0.9913,0.4834,37.7117
+S10,BEAM,2,3,3,6,3,5,6,3,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,3.2445,53.6778
+S10,BEAM,2,5,3,6,5,7,6,1,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,2.0751,78.2630
+S10,BEAM,2,10,3,6,6,8,6,0,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,2.1089,82.9863
+S10,BEAM,4,3,3,11,3,5,2,8,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,3.0779,56.2729
+S10,BEAM,4,5,3,11,5,7,2,6,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,2.3409,76.8842
+S10,BEAM,4,10,3,11,10,12,2,1,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,2.1512,137.6584
+S10,BEAM,8,3,3,12,3,5,0,9,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,2.8938,60.1509
+S10,BEAM,8,5,3,12,5,7,0,7,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,3.7320,77.1497
+S10,BEAM,8,10,3,12,10,12,0,2,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,2.7543,130.4237
+S11,FULL,0,0,3,14,14,16,0,0,0.9964,"orders (status, customer_id, created_at DESC)",,0.5959,183.7746
+S11,SINGLE,0,0,3,2,2,4,0,0,0.9877,orders (customer_id),0.9913,0.3504,33.5913
+S11,BEAM,2,3,3,6,3,5,6,3,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,1.5084,48.1927
+S11,BEAM,2,5,3,6,5,7,6,1,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,1.7333,73.9423
+S11,BEAM,2,10,3,6,6,8,6,0,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,1.9947,87.3493
+S11,BEAM,4,3,3,11,3,5,2,8,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,1.6235,45.9727
+S11,BEAM,4,5,3,11,5,7,2,6,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,1.7245,76.7744
+S11,BEAM,4,10,3,11,10,12,2,1,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,2.4593,136.7741
+S11,BEAM,8,3,3,12,3,5,0,9,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,2.8590,54.3511
+S11,BEAM,8,5,3,12,5,7,0,7,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,1.9027,74.1487
+S11,BEAM,8,10,3,12,10,12,0,2,0.9961,"orders (customer_id, status, created_at DESC)",0.9998,2.1729,139.1741
+S12,FULL,0,0,3,14,14,16,0,0,0.0000,orders (customer_id),,1.1358,221.9199
+S12,SINGLE,0,0,3,2,2,4,0,0,0.0000,orders (customer_id),,0.4899,43.2852
+S12,BEAM,2,3,3,6,3,5,6,3,0.0000,"orders (customer_id, status, created_at DESC)",,1.7015,58.6984
+S12,BEAM,2,5,3,6,5,7,6,1,0.0000,"orders (customer_id, status, created_at DESC)",,1.2973,82.5257
+S12,BEAM,2,10,3,6,6,8,6,0,0.0000,"orders (customer_id, status, created_at DESC)",,1.4512,96.5716
+S12,BEAM,4,3,3,11,3,5,2,8,0.0000,"orders (customer_id, status, created_at DESC)",,2.5014,49.5364
+S12,BEAM,4,5,3,11,5,7,2,6,0.0000,"orders (customer_id, status, created_at DESC)",,2.3112,71.4086
+S12,BEAM,4,10,3,11,10,12,2,1,0.0000,"orders (customer_id, status, created_at DESC)",,1.7695,138.7730
+S12,BEAM,8,3,3,12,3,5,0,9,0.0000,"orders (customer_id, status, created_at DESC)",,2.7586,62.3511
+S12,BEAM,8,5,3,12,5,7,0,7,0.0000,"orders (customer_id, status, created_at DESC)",,2.5352,94.5884
+S12,BEAM,8,10,3,12,10,12,0,2,0.0000,"orders (customer_id, status, created_at DESC)",,3.0158,157.8387
+S13,FULL,0,0,1,0,0,0,0,0,,,,0.1258,0.0158
+S13,SINGLE,0,0,1,0,0,0,0,0,,,,0.0808,0.0032
+S13,BEAM,2,3,1,0,0,0,0,0,,,,0.4577,0.0031
+S13,BEAM,2,5,1,0,0,0,0,0,,,,0.2457,0.0024
+S13,BEAM,2,10,1,0,0,0,0,0,,,,0.1848,0.0017
+S13,BEAM,4,3,1,0,0,0,0,0,,,,0.1651,0.0014
+S13,BEAM,4,5,1,0,0,0,0,0,,,,0.2206,0.0017
+S13,BEAM,4,10,1,0,0,0,0,0,,,,0.1914,0.0013
+S13,BEAM,8,3,1,0,0,0,0,0,,,,0.2860,0.0020
+S13,BEAM,8,5,1,0,0,0,0,0,,,,0.2009,0.0022
+S13,BEAM,8,10,1,0,0,0,0,0,,,,0.3563,0.0021
+S14,FULL,0,0,1,0,0,0,0,0,,,,0.0941,0.0061
+S14,SINGLE,0,0,1,0,0,0,0,0,,,,0.1141,0.0028
+S14,BEAM,2,3,1,0,0,0,0,0,,,,0.3433,0.0021
+S14,BEAM,2,5,1,0,0,0,0,0,,,,0.2316,0.0018
+S14,BEAM,2,10,1,0,0,0,0,0,,,,0.1976,0.0016
+S14,BEAM,4,3,1,0,0,0,0,0,,,,0.2007,0.0019
+S14,BEAM,4,5,1,0,0,0,0,0,,,,0.1744,0.0020
+S14,BEAM,4,10,1,0,0,0,0,0,,,,0.1996,0.0015
+S14,BEAM,8,3,1,0,0,0,0,0,,,,0.1610,0.0016
+S14,BEAM,8,5,1,0,0,0,0,0,,,,0.1741,0.0014
+S14,BEAM,8,10,1,0,0,0,0,0,,,,0.1625,0.0016
+S15,FULL,0,0,1,0,0,0,0,0,,,,0.1292,0.0054
+S15,SINGLE,0,0,1,0,0,0,0,0,,,,0.0592,0.0017
+S15,BEAM,2,3,1,0,0,0,0,0,,,,0.3794,0.0027
+S15,BEAM,2,5,1,0,0,0,0,0,,,,0.3675,0.0031
+S15,BEAM,2,10,1,0,0,0,0,0,,,,0.2024,0.0026
+S15,BEAM,4,3,1,0,0,0,0,0,,,,0.1723,0.0017
+S15,BEAM,4,5,1,0,0,0,0,0,,,,0.1635,0.0021
+S15,BEAM,4,10,1,0,0,0,0,0,,,,0.1871,0.0018
+S15,BEAM,8,3,1,0,0,0,0,0,,,,0.1405,0.0018
+S15,BEAM,8,5,1,0,0,0,0,0,,,,0.1446,0.0012
+S15,BEAM,8,10,1,0,0,0,0,0,,,,0.1158,0.0014
+S16,FULL,0,0,2,3,3,5,0,0,0.0000,orders (status),,0.4435,55.7234
+S16,SINGLE,0,0,2,1,1,3,0,0,0.0000,orders (status),,0.2157,24.8345
+S16,BEAM,2,3,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.7011,52.0697
+S16,BEAM,2,5,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.7411,48.6036
+S16,BEAM,2,10,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.4862,50.4813
+S16,BEAM,4,3,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.7459,54.1807
+S16,BEAM,4,5,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.7279,47.6367
+S16,BEAM,4,10,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.7328,46.4482
+S16,BEAM,8,3,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.8762,48.2294
+S16,BEAM,8,5,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.8919,51.3677
+S16,BEAM,8,10,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.8808,54.1868
+S17,FULL,0,0,2,3,3,5,0,0,0.0000,orders (status),,0.3567,52.2594
+S17,SINGLE,0,0,2,1,1,3,0,0,0.0000,orders (status),,0.2351,21.9510
+S17,BEAM,2,3,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.5120,48.2970
+S17,BEAM,2,5,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.9124,49.0519
+S17,BEAM,2,10,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.5625,43.5146
+S17,BEAM,4,3,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.4618,53.2946
+S17,BEAM,4,5,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.7540,47.3914
+S17,BEAM,4,10,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.4819,48.4301
+S17,BEAM,8,3,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.7130,48.8170
+S17,BEAM,8,5,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.7250,43.4129
+S17,BEAM,8,10,2,3,3,5,0,0,0.0000,"orders (status, created_at)",,0.4760,46.1090
+S18,FULL,0,0,2,3,3,5,0,0,0.3975,"orders (status, created_at)",,0.1803,44.4585
+S18,SINGLE,0,0,2,1,1,3,0,0,0.3170,orders (status),0.7975,0.1437,22.7193
+S18,BEAM,2,3,2,3,3,5,0,0,0.3975,"orders (status, created_at)",1.0000,0.9682,47.0865
+S18,BEAM,2,5,2,3,3,5,0,0,0.3975,"orders (status, created_at)",1.0000,0.7330,45.1724
+S18,BEAM,2,10,2,3,3,5,0,0,0.3975,"orders (status, created_at)",1.0000,0.6870,42.0554
+S18,BEAM,4,3,2,3,3,5,0,0,0.3975,"orders (status, created_at)",1.0000,0.7196,41.6880
+S18,BEAM,4,5,2,3,3,5,0,0,0.3975,"orders (status, created_at)",1.0000,0.5281,41.5875
+S18,BEAM,4,10,2,3,3,5,0,0,0.3975,"orders (status, created_at)",1.0000,0.5535,45.4684
+S18,BEAM,8,3,2,3,3,5,0,0,0.3975,"orders (status, created_at)",1.0000,0.6817,44.1133
+S18,BEAM,8,5,2,3,3,5,0,0,0.3975,"orders (status, created_at)",1.0000,0.6922,42.1021
+S18,BEAM,8,10,2,3,3,5,0,0,0.3975,"orders (status, created_at)",1.0000,0.4806,42.1080
+S19,FULL,0,0,2,3,3,5,0,0,0.5084,"orders (region, status)",,0.2241,46.2486
+S19,SINGLE,0,0,2,1,1,3,0,0,0.3781,orders (status),0.7437,0.1734,21.3135
+S19,BEAM,2,3,2,2,2,4,0,0,0.5084,"orders (region, status)",1.0000,0.6551,32.3017
+S19,BEAM,2,5,2,2,2,4,0,0,0.5084,"orders (region, status)",1.0000,0.8295,33.5912
+S19,BEAM,2,10,2,2,2,4,0,0,0.5084,"orders (region, status)",1.0000,0.8820,34.2859
+S19,BEAM,4,3,2,2,2,4,0,0,0.5084,"orders (region, status)",1.0000,0.6442,33.0826
+S19,BEAM,4,5,2,2,2,4,0,0,0.5084,"orders (region, status)",1.0000,0.4796,30.6266
+S19,BEAM,4,10,2,2,2,4,0,0,0.5084,"orders (region, status)",1.0000,0.5929,28.7920
+S19,BEAM,8,3,2,2,2,4,0,0,0.5084,"orders (region, status)",1.0000,0.5119,31.0069
+S19,BEAM,8,5,2,2,2,4,0,0,0.5084,"orders (region, status)",1.0000,0.6493,28.4750
+S19,BEAM,8,10,2,2,2,4,0,0,0.5084,"orders (region, status)",1.0000,0.5215,31.1961
+S20,FULL,0,0,2,3,3,5,0,0,0.3378,"orders (region, status)",,0.2582,42.5006
+S20,SINGLE,0,0,2,1,1,3,0,0,0.1243,orders (status),0.3681,0.1405,19.2789
+S20,BEAM,2,3,2,2,2,4,0,0,0.3378,"orders (region, status)",1.0000,0.4979,29.7476
+S20,BEAM,2,5,2,2,2,4,0,0,0.3378,"orders (region, status)",1.0000,0.4598,29.3343
+S20,BEAM,2,10,2,2,2,4,0,0,0.3378,"orders (region, status)",1.0000,0.6969,30.2945
+S20,BEAM,4,3,2,2,2,4,0,0,0.3378,"orders (region, status)",1.0000,0.5872,30.5344
+S20,BEAM,4,5,2,2,2,4,0,0,0.3378,"orders (region, status)",1.0000,0.4958,30.4541
+S20,BEAM,4,10,2,2,2,4,0,0,0.3378,"orders (region, status)",1.0000,0.4666,30.2485
+S20,BEAM,8,3,2,2,2,4,0,0,0.3378,"orders (region, status)",1.0000,0.6160,29.8580
+S20,BEAM,8,5,2,2,2,4,0,0,0.3378,"orders (region, status)",1.0000,0.4525,33.9823
+S20,BEAM,8,10,2,2,2,4,0,0,0.3378,"orders (region, status)",1.0000,0.5257,34.5280
+S21,FULL,0,0,2,3,3,5,0,0,0.0105,"orders (region, status)",,0.1916,40.4537
+S21,SINGLE,0,0,2,1,1,3,0,0,0.0000,orders (status),,0.1702,20.1029
+S21,BEAM,2,3,2,2,2,4,0,0,0.0105,"orders (region, status)",,0.5250,31.9700
+S21,BEAM,2,5,2,2,2,4,0,0,0.0105,"orders (region, status)",,0.4793,32.6863
+S21,BEAM,2,10,2,2,2,4,0,0,0.0105,"orders (region, status)",,0.7424,31.1721
+S21,BEAM,4,3,2,2,2,4,0,0,0.0105,"orders (region, status)",,0.7884,36.1247
+S21,BEAM,4,5,2,2,2,4,0,0,0.0105,"orders (region, status)",,1.0582,39.6600
+S21,BEAM,4,10,2,2,2,4,0,0,0.0105,"orders (region, status)",,0.7423,34.1167
+S21,BEAM,8,3,2,2,2,4,0,0,0.0105,"orders (region, status)",,0.6881,32.7039
+S21,BEAM,8,5,2,2,2,4,0,0,0.0105,"orders (region, status)",,0.6319,31.5068
+S21,BEAM,8,10,2,2,2,4,0,0,0.0105,"orders (region, status)",,0.4573,31.8641
+S22,FULL,0,0,2,4,4,6,0,0,0.9550,orders (customer_id),,0.3014,57.2219
+S22,SINGLE,0,0,2,2,2,4,0,0,0.9550,orders (customer_id),1.0000,0.2934,37.3480
+S22,BEAM,2,3,2,4,3,5,0,1,0.9550,orders (customer_id),1.0000,1.1980,57.4956
+S22,BEAM,2,5,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.9156,58.7750
+S22,BEAM,2,10,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.7272,54.5598
+S22,BEAM,4,3,2,4,3,5,0,1,0.9550,orders (customer_id),1.0000,0.7788,39.9804
+S22,BEAM,4,5,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.5429,56.2502
+S22,BEAM,4,10,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.8960,53.3248
+S22,BEAM,8,3,2,4,3,5,0,1,0.9550,orders (customer_id),1.0000,0.5350,41.2784
+S22,BEAM,8,5,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.7443,53.0939
+S22,BEAM,8,10,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.5273,55.6442
+S23,FULL,0,0,2,4,4,6,0,0,0.9550,orders (customer_id),,0.3323,67.2226
+S23,SINGLE,0,0,2,2,2,4,0,0,0.9550,orders (customer_id),1.0000,0.1798,36.8148
+S23,BEAM,2,3,2,4,3,5,0,1,0.9550,orders (customer_id),1.0000,0.7843,45.4835
+S23,BEAM,2,5,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.7372,58.3752
+S23,BEAM,2,10,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.7689,60.3427
+S23,BEAM,4,3,2,4,3,5,0,1,0.9550,orders (customer_id),1.0000,0.7794,43.7040
+S23,BEAM,4,5,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.7797,54.7267
+S23,BEAM,4,10,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.5744,52.2988
+S23,BEAM,8,3,2,4,3,5,0,1,0.9550,orders (customer_id),1.0000,0.5073,39.3574
+S23,BEAM,8,5,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.7128,54.5626
+S23,BEAM,8,10,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.6785,54.8677
+S24,FULL,0,0,2,4,4,6,0,0,0.9550,orders (customer_id),,0.1769,52.2872
+S24,SINGLE,0,0,2,2,2,4,0,0,0.9550,orders (customer_id),1.0000,0.3272,32.5199
+S24,BEAM,2,3,2,4,3,5,0,1,0.9550,orders (customer_id),1.0000,0.8132,40.3814
+S24,BEAM,2,5,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.7594,55.1710
+S24,BEAM,2,10,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.9204,51.4290
+S24,BEAM,4,3,2,4,3,5,0,1,0.9550,orders (customer_id),1.0000,0.5988,41.3331
+S24,BEAM,4,5,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.8081,53.3033
+S24,BEAM,4,10,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.8326,52.5808
+S24,BEAM,8,3,2,4,3,5,0,1,0.9550,orders (customer_id),1.0000,1.0811,47.5531
+S24,BEAM,8,5,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.7961,56.5754
+S24,BEAM,8,10,2,4,4,6,0,0,0.9550,orders (customer_id),1.0000,0.7145,57.3578
+S25,FULL,0,0,2,2,2,4,0,0,0.0090,"orders (created_at, id)",,0.1757,31.6000
+S25,SINGLE,0,0,2,0,0,0,0,0,,,,0.1951,0.0023
+S25,BEAM,2,3,2,2,2,4,0,0,0.0090,"orders (created_at, id)",,0.4404,30.7601
+S25,BEAM,2,5,2,2,2,4,0,0,0.0090,"orders (created_at, id)",,0.5018,32.1117
+S25,BEAM,2,10,2,2,2,4,0,0,0.0090,"orders (created_at, id)",,0.4277,31.0537
+S25,BEAM,4,3,2,2,2,4,0,0,0.0090,"orders (created_at, id)",,0.6161,36.7562
+S25,BEAM,4,5,2,2,2,4,0,0,0.0090,"orders (created_at, id)",,0.7244,32.5079
+S25,BEAM,4,10,2,2,2,4,0,0,0.0090,"orders (created_at, id)",,0.5256,31.0543
+S25,BEAM,8,3,2,2,2,4,0,0,0.0090,"orders (created_at, id)",,0.7624,29.8303
+S25,BEAM,8,5,2,2,2,4,0,0,0.0090,"orders (created_at, id)",,0.8500,29.0827
+S25,BEAM,8,10,2,2,2,4,0,0,0.0090,"orders (created_at, id)",,0.6492,31.7622
+S26,FULL,0,0,2,2,2,4,0,0,0.0004,"orders (created_at, id)",,0.1648,31.7683
+S26,SINGLE,0,0,2,0,0,0,0,0,,,,0.1529,0.0013
+S26,BEAM,2,3,2,2,2,4,0,0,0.0004,"orders (created_at, id)",,0.5395,33.1660
+S26,BEAM,2,5,2,2,2,4,0,0,0.0004,"orders (created_at, id)",,0.7003,33.8809
+S26,BEAM,2,10,2,2,2,4,0,0,0.0004,"orders (created_at, id)",,0.4356,32.1556
+S26,BEAM,4,3,2,2,2,4,0,0,0.0004,"orders (created_at, id)",,0.3978,30.4355
+S26,BEAM,4,5,2,2,2,4,0,0,0.0004,"orders (created_at, id)",,0.4657,28.5265
+S26,BEAM,4,10,2,2,2,4,0,0,0.0004,"orders (created_at, id)",,0.4351,30.2341
+S26,BEAM,8,3,2,2,2,4,0,0,0.0004,"orders (created_at, id)",,0.4609,32.0859
+S26,BEAM,8,5,2,2,2,4,0,0,0.0004,"orders (created_at, id)",,0.5712,30.2839
+S26,BEAM,8,10,2,2,2,4,0,0,0.0004,"orders (created_at, id)",,0.5830,30.3348
+S27,FULL,0,0,2,2,2,4,0,0,0.0021,"orders (created_at, id)",,0.3164,43.0073
+S27,SINGLE,0,0,2,0,0,0,0,0,,,,0.2981,0.0036
+S27,BEAM,2,3,2,2,2,4,0,0,0.0021,"orders (created_at, id)",,0.5934,38.8985
+S27,BEAM,2,5,2,2,2,4,0,0,0.0021,"orders (created_at, id)",,0.6652,35.2250
+S27,BEAM,2,10,2,2,2,4,0,0,0.0021,"orders (created_at, id)",,0.6587,33.9985
+S27,BEAM,4,3,2,2,2,4,0,0,0.0021,"orders (created_at, id)",,0.7907,35.1870
+S27,BEAM,4,5,2,2,2,4,0,0,0.0021,"orders (created_at, id)",,0.7398,34.6182
+S27,BEAM,4,10,2,2,2,4,0,0,0.0021,"orders (created_at, id)",,0.5863,34.9507
+S27,BEAM,8,3,2,2,2,4,0,0,0.0021,"orders (created_at, id)",,0.4115,38.9154
+S27,BEAM,8,5,2,2,2,4,0,0,0.0021,"orders (created_at, id)",,0.5315,35.6958
+S27,BEAM,8,10,2,2,2,4,0,0,0.0021,"orders (created_at, id)",,0.6728,35.8101
+S28,FULL,0,0,2,4,4,6,0,0,0.9530,"order_items (product_id, quantity)",,0.2311,59.6729
+S28,SINGLE,0,0,2,2,2,4,0,0,0.8095,order_items (product_id),0.8494,0.3928,38.3893
+S28,BEAM,2,3,2,4,3,5,0,1,0.9530,"order_items (product_id, quantity)",1.0000,0.7841,45.2520
+S28,BEAM,2,5,2,4,4,6,0,0,0.9530,"order_items (product_id, quantity)",1.0000,0.4231,56.7082
+S28,BEAM,2,10,2,4,4,6,0,0,0.9530,"order_items (product_id, quantity)",1.0000,0.4916,47.1495
+S28,BEAM,4,3,2,4,3,5,0,1,0.9530,"order_items (product_id, quantity)",1.0000,0.3576,40.5208
+S28,BEAM,4,5,2,4,4,6,0,0,0.9530,"order_items (product_id, quantity)",1.0000,0.5199,51.8433
+S28,BEAM,4,10,2,4,4,6,0,0,0.9530,"order_items (product_id, quantity)",1.0000,0.4380,50.8342
+S28,BEAM,8,3,2,4,3,5,0,1,0.9530,"order_items (product_id, quantity)",1.0000,0.4860,41.2818
+S28,BEAM,8,5,2,4,4,6,0,0,0.9530,"order_items (product_id, quantity)",1.0000,0.5379,55.9260
+S28,BEAM,8,10,2,4,4,6,0,0,0.9530,"order_items (product_id, quantity)",1.0000,0.5631,60.5409
+S29,FULL,0,0,2,4,4,6,0,0,0.8750,"order_items (product_id, quantity)",,0.2351,57.1384
+S29,SINGLE,0,0,2,2,2,4,0,0,0.8100,order_items (product_id),0.9258,0.3413,34.6177
+S29,BEAM,2,3,2,4,3,5,0,1,0.8750,"order_items (product_id, quantity)",1.0000,0.8011,41.7080
+S29,BEAM,2,5,2,4,4,6,0,0,0.8750,"order_items (product_id, quantity)",1.0000,0.6917,52.7811
+S29,BEAM,2,10,2,4,4,6,0,0,0.8750,"order_items (product_id, quantity)",1.0000,0.5031,50.9958
+S29,BEAM,4,3,2,4,3,5,0,1,0.8750,"order_items (product_id, quantity)",1.0000,0.7166,41.3395
+S29,BEAM,4,5,2,4,4,6,0,0,0.8750,"order_items (product_id, quantity)",1.0000,0.5120,52.1471
+S29,BEAM,4,10,2,4,4,6,0,0,0.8750,"order_items (product_id, quantity)",1.0000,0.3540,50.8029
+S29,BEAM,8,3,2,4,3,5,0,1,0.8750,"order_items (product_id, quantity)",1.0000,0.3399,42.2600
+S29,BEAM,8,5,2,4,4,6,0,0,0.8750,"order_items (product_id, quantity)",1.0000,0.6692,53.5527
+S29,BEAM,8,10,2,4,4,6,0,0,0.8750,"order_items (product_id, quantity)",1.0000,0.4542,52.0009
+S30,FULL,0,0,2,4,4,6,0,0,0.8105,order_items (product_id),,0.2189,54.3720
+S30,SINGLE,0,0,2,2,2,4,0,0,0.8105,order_items (product_id),1.0000,0.1026,30.9561
+S30,BEAM,2,3,2,4,3,5,0,1,0.8105,order_items (product_id),1.0000,0.3688,38.2212
+S30,BEAM,2,5,2,4,4,6,0,0,0.8105,order_items (product_id),1.0000,0.4483,54.5665
+S30,BEAM,2,10,2,4,4,6,0,0,0.8105,order_items (product_id),1.0000,0.8314,52.3349
+S30,BEAM,4,3,2,4,3,5,0,1,0.8105,order_items (product_id),1.0000,0.3404,39.0650
+S30,BEAM,4,5,2,4,4,6,0,0,0.8105,order_items (product_id),1.0000,0.3296,53.7234
+S30,BEAM,4,10,2,4,4,6,0,0,0.8105,order_items (product_id),1.0000,0.4740,50.8108
+S30,BEAM,8,3,2,4,3,5,0,1,0.8105,order_items (product_id),1.0000,0.5457,40.1973
+S30,BEAM,8,5,2,4,4,6,0,0,0.8105,order_items (product_id),1.0000,0.4083,49.9086
+S30,BEAM,8,10,2,4,4,6,0,0,0.8105,order_items (product_id),1.0000,0.4327,49.9201
+S31,FULL,0,0,1,1,1,3,0,0,0.9878,orders (total_amount),,0.1022,21.0419
+S31,SINGLE,0,0,1,1,1,3,0,0,0.9878,orders (total_amount),1.0000,0.1509,19.3630
+S31,BEAM,2,3,1,1,1,3,0,0,0.9878,orders (total_amount),1.0000,0.3871,21.7326
+S31,BEAM,2,5,1,1,1,3,0,0,0.9878,orders (total_amount),1.0000,0.2681,20.2061
+S31,BEAM,2,10,1,1,1,3,0,0,0.9878,orders (total_amount),1.0000,0.3641,20.0657
+S31,BEAM,4,3,1,1,1,3,0,0,0.9878,orders (total_amount),1.0000,0.2489,19.6958
+S31,BEAM,4,5,1,1,1,3,0,0,0.9878,orders (total_amount),1.0000,0.2251,20.2324
+S31,BEAM,4,10,1,1,1,3,0,0,0.9878,orders (total_amount),1.0000,0.2181,19.2621
+S31,BEAM,8,3,1,1,1,3,0,0,0.9878,orders (total_amount),1.0000,0.2133,18.2838
+S31,BEAM,8,5,1,1,1,3,0,0,0.9878,orders (total_amount),1.0000,0.2623,18.2937
+S31,BEAM,8,10,1,1,1,3,0,0,0.9878,orders (total_amount),1.0000,0.2117,20.6946
+S32,FULL,0,0,1,1,1,3,0,0,0.9989,orders (total_amount),,0.1003,22.0990
+S32,SINGLE,0,0,1,1,1,3,0,0,0.9989,orders (total_amount),1.0000,0.1216,18.3493
+S32,BEAM,2,3,1,1,1,3,0,0,0.9989,orders (total_amount),1.0000,0.2052,19.9696
+S32,BEAM,2,5,1,1,1,3,0,0,0.9989,orders (total_amount),1.0000,0.2379,20.8535
+S32,BEAM,2,10,1,1,1,3,0,0,0.9989,orders (total_amount),1.0000,0.2508,18.6548
+S32,BEAM,4,3,1,1,1,3,0,0,0.9989,orders (total_amount),1.0000,0.2367,19.0346
+S32,BEAM,4,5,1,1,1,3,0,0,0.9989,orders (total_amount),1.0000,0.2864,18.6743
+S32,BEAM,4,10,1,1,1,3,0,0,0.9989,orders (total_amount),1.0000,0.2438,18.9040
+S32,BEAM,8,3,1,1,1,3,0,0,0.9989,orders (total_amount),1.0000,0.2319,19.5671
+S32,BEAM,8,5,1,1,1,3,0,0,0.9989,orders (total_amount),1.0000,0.2397,19.9864
+S32,BEAM,8,10,1,1,1,3,0,0,0.9989,orders (total_amount),1.0000,0.2257,19.5109
+S33,FULL,0,0,1,1,1,3,0,0,0.9999,orders (total_amount),,0.0726,21.0303
+S33,SINGLE,0,0,1,1,1,3,0,0,0.9999,orders (total_amount),1.0000,0.1282,19.5015
+S33,BEAM,2,3,1,1,1,3,0,0,0.9999,orders (total_amount),1.0000,0.2194,19.4479
+S33,BEAM,2,5,1,1,1,3,0,0,0.9999,orders (total_amount),1.0000,0.2389,18.6960
+S33,BEAM,2,10,1,1,1,3,0,0,0.9999,orders (total_amount),1.0000,0.4119,20.0489
+S33,BEAM,4,3,1,1,1,3,0,0,0.9999,orders (total_amount),1.0000,0.2289,20.4469
+S33,BEAM,4,5,1,1,1,3,0,0,0.9999,orders (total_amount),1.0000,0.2299,19.4184
+S33,BEAM,4,10,1,1,1,3,0,0,0.9999,orders (total_amount),1.0000,0.2355,20.7417
+S33,BEAM,8,3,1,1,1,3,0,0,0.9999,orders (total_amount),1.0000,0.2366,19.3831
+S33,BEAM,8,5,1,1,1,3,0,0,0.9999,orders (total_amount),1.0000,0.2148,18.4905
+S33,BEAM,8,10,1,1,1,3,0,0,0.9999,orders (total_amount),1.0000,0.2458,18.4908
+S34,FULL,0,0,4,63,63,65,0,0,0.9974,"orders (status, region, total_amount DESC)",,1.7923,666.5672
+S34,SINGLE,0,0,4,3,3,5,0,0,0.9907,orders (total_amount DESC),0.9933,0.5171,42.3672
+S34,BEAM,2,3,4,7,3,5,14,4,0.9973,"orders (region, status, total_amount DESC)",0.9999,0.9740,42.6795
+S34,BEAM,2,5,4,7,5,7,14,2,0.9973,"orders (region, status, total_amount DESC)",0.9999,0.7735,62.5810
+S34,BEAM,2,10,4,7,7,9,14,0,0.9973,"orders (region, status, total_amount DESC)",0.9999,1.0895,85.2101
+S34,BEAM,4,3,4,12,3,5,16,9,0.9973,"orders (region, status, total_amount DESC)",0.9999,1.0783,40.3010
+S34,BEAM,4,5,4,12,5,7,16,7,0.9973,"orders (region, status, total_amount DESC)",0.9999,1.2069,60.9511
+S34,BEAM,4,10,4,12,10,12,16,2,0.9973,"orders (region, status, total_amount DESC)",0.9999,1.4877,120.5408
+S34,BEAM,8,3,4,20,3,5,14,17,0.9973,"orders (region, status, total_amount DESC)",0.9999,3.3067,45.1079
+S34,BEAM,8,5,4,20,5,7,14,15,0.9973,"orders (region, status, total_amount DESC)",0.9999,2.8839,67.8875
+S34,BEAM,8,10,4,20,10,12,14,10,0.9973,"orders (region, status, total_amount DESC)",0.9999,2.1182,127.9443
+S35,FULL,0,0,4,63,63,65,0,0,0.9982,"orders (status, region, total_amount DESC)",,1.1577,645.3776
+S35,SINGLE,0,0,4,3,3,5,0,0,0.9959,orders (total_amount DESC),0.9977,0.2095,40.3165
+S35,BEAM,2,3,4,7,3,5,14,4,0.9981,"orders (region, status, total_amount DESC)",0.9999,1.0640,40.4100
+S35,BEAM,2,5,4,7,5,7,14,2,0.9981,"orders (region, status, total_amount DESC)",0.9999,0.6419,57.4273
+S35,BEAM,2,10,4,7,7,9,14,0,0.9981,"orders (region, status, total_amount DESC)",0.9999,0.6554,78.1309
+S35,BEAM,4,3,4,12,3,5,16,9,0.9981,"orders (region, status, total_amount DESC)",0.9999,1.1795,37.9511
+S35,BEAM,4,5,4,12,5,7,16,7,0.9981,"orders (region, status, total_amount DESC)",0.9999,1.1117,57.4503
+S35,BEAM,4,10,4,12,10,12,16,2,0.9981,"orders (region, status, total_amount DESC)",0.9999,1.0044,111.4189
+S35,BEAM,8,3,4,20,3,5,14,17,0.9981,"orders (region, status, total_amount DESC)",0.9999,1.3036,40.3088
+S35,BEAM,8,5,4,20,5,7,14,15,0.9981,"orders (region, status, total_amount DESC)",0.9999,1.5666,60.8791
+S35,BEAM,8,10,4,20,10,12,14,10,0.9981,"orders (region, status, total_amount DESC)",0.9999,1.2680,110.0003
+S36,FULL,0,0,4,63,63,65,0,0,0.9991,"orders (status, region, total_amount DESC)",,1.2853,657.0689
+S36,SINGLE,0,0,4,3,3,5,0,0,0.9983,orders (total_amount DESC),0.9992,0.1769,38.7755
+S36,BEAM,2,3,4,7,3,5,14,4,0.9990,"orders (status, total_amount DESC)",1.0000,0.7715,39.9327
+S36,BEAM,2,5,4,7,5,7,14,2,0.9990,"orders (status, total_amount DESC)",1.0000,0.7034,60.6413
+S36,BEAM,2,10,4,7,7,9,14,0,0.9990,"orders (status, total_amount DESC)",1.0000,0.7447,80.3792
+S36,BEAM,4,3,4,12,3,5,16,9,0.9990,"orders (status, total_amount DESC)",1.0000,0.9039,39.8995
+S36,BEAM,4,5,4,12,5,7,16,7,0.9990,"orders (status, total_amount DESC)",1.0000,0.9286,58.2161
+S36,BEAM,4,10,4,12,10,12,16,2,0.9991,"orders (status, total_amount DESC, region)",1.0000,0.9749,107.5706
+S36,BEAM,8,3,4,20,3,5,14,17,0.9990,"orders (status, total_amount DESC)",1.0000,1.3884,39.5419
+S36,BEAM,8,5,4,20,5,7,14,15,0.9990,"orders (status, total_amount DESC)",1.0000,1.3184,57.5762
+S36,BEAM,8,10,4,20,10,12,14,10,0.9991,"orders (status, total_amount DESC, region)",1.0000,1.0877,109.1545
+S37,FULL,0,0,1,0,0,0,0,0,,,,0.0514,0.0010
+S37,SINGLE,0,0,1,0,0,0,0,0,,,,0.0289,0.0001
+S37,BEAM,2,3,1,0,0,0,0,0,,,,0.1221,0.0001
+S37,BEAM,2,5,1,0,0,0,0,0,,,,0.0685,0.0001
+S37,BEAM,2,10,1,0,0,0,0,0,,,,0.0554,0.0002
+S37,BEAM,4,3,1,0,0,0,0,0,,,,0.0964,0.0002
+S37,BEAM,4,5,1,0,0,0,0,0,,,,0.0763,0.0001
+S37,BEAM,4,10,1,0,0,0,0,0,,,,0.0516,0.0001
+S37,BEAM,8,3,1,0,0,0,0,0,,,,0.0511,0.0001
+S37,BEAM,8,5,1,0,0,0,0,0,,,,0.0511,0.0001
+S37,BEAM,8,10,1,0,0,0,0,0,,,,0.0678,0.0002
+S38,FULL,0,0,1,0,0,0,0,0,,,,0.0441,0.0010
+S38,SINGLE,0,0,1,0,0,0,0,0,,,,0.0193,0.0000
+S38,BEAM,2,3,1,0,0,0,0,0,,,,0.1092,0.0001
+S38,BEAM,2,5,1,0,0,0,0,0,,,,0.0428,0.0001
+S38,BEAM,2,10,1,0,0,0,0,0,,,,0.0372,0.0001
+S38,BEAM,4,3,1,0,0,0,0,0,,,,0.0432,0.0001
+S38,BEAM,4,5,1,0,0,0,0,0,,,,0.0350,0.0001
+S38,BEAM,4,10,1,0,0,0,0,0,,,,0.0339,0.0000
+S38,BEAM,8,3,1,0,0,0,0,0,,,,0.0399,0.0001
+S38,BEAM,8,5,1,0,0,0,0,0,,,,0.0451,0.0001
+S38,BEAM,8,10,1,0,0,0,0,0,,,,0.0540,0.0001
+S39,FULL,0,0,1,0,0,0,0,0,,,,0.0619,0.0007
+S39,SINGLE,0,0,1,0,0,0,0,0,,,,0.0201,0.0001
+S39,BEAM,2,3,1,0,0,0,0,0,,,,0.1154,0.0001
+S39,BEAM,2,5,1,0,0,0,0,0,,,,0.0731,0.0001
+S39,BEAM,2,10,1,0,0,0,0,0,,,,0.0481,0.0001
+S39,BEAM,4,3,1,0,0,0,0,0,,,,0.0469,0.0002
+S39,BEAM,4,5,1,0,0,0,0,0,,,,0.0413,0.0001
+S39,BEAM,4,10,1,0,0,0,0,0,,,,0.0375,0.0001
+S39,BEAM,8,3,1,0,0,0,0,0,,,,0.0446,0.0001
+S39,BEAM,8,5,1,0,0,0,0,0,,,,0.0540,0.0002
+S39,BEAM,8,10,1,0,0,0,0,0,,,,0.0435,0.0002
+S40,FULL,0,0,1,1,1,3,0,0,0.0000,orders (status),,0.1329,24.0628
+S40,SINGLE,0,0,1,1,1,3,0,0,0.0000,orders (status),,0.0993,20.5765
+S40,BEAM,2,3,1,1,1,3,0,0,0.0000,orders (status),,0.2507,17.9597
+S40,BEAM,2,5,1,1,1,3,0,0,0.0000,orders (status),,0.2718,21.4756
+S40,BEAM,2,10,1,1,1,3,0,0,0.0000,orders (status),,0.3562,19.4469
+S40,BEAM,4,3,1,1,1,3,0,0,0.0000,orders (status),,0.2973,18.5083
+S40,BEAM,4,5,1,1,1,3,0,0,0.0000,orders (status),,0.3857,17.6530
+S40,BEAM,4,10,1,1,1,3,0,0,0.0000,orders (status),,0.2517,18.2947
+S40,BEAM,8,3,1,1,1,3,0,0,0.0000,orders (status),,0.3153,19.2005
+S40,BEAM,8,5,1,1,1,3,0,0,0.0000,orders (status),,0.2167,17.3955
+S40,BEAM,8,10,1,1,1,3,0,0,0.0000,orders (status),,0.2065,18.4203
+S41,FULL,0,0,1,1,1,3,0,0,0.9872,orders (customer_id),,0.0687,19.1788
+S41,SINGLE,0,0,1,1,1,3,0,0,0.9872,orders (customer_id),1.0000,0.1081,19.9306
+S41,BEAM,2,3,1,1,1,3,0,0,0.9872,orders (customer_id),1.0000,0.2236,20.2598
+S41,BEAM,2,5,1,1,1,3,0,0,0.9872,orders (customer_id),1.0000,0.3302,21.4485
+S41,BEAM,2,10,1,1,1,3,0,0,0.9872,orders (customer_id),1.0000,0.4043,21.0546
+S41,BEAM,4,3,1,1,1,3,0,0,0.9872,orders (customer_id),1.0000,0.3121,23.0559
+S41,BEAM,4,5,1,1,1,3,0,0,0.9872,orders (customer_id),1.0000,0.2595,20.2598
+S41,BEAM,4,10,1,1,1,3,0,0,0.9872,orders (customer_id),1.0000,0.2645,19.0445
+S41,BEAM,8,3,1,1,1,3,0,0,0.9872,orders (customer_id),1.0000,0.3015,18.8095
+S41,BEAM,8,5,1,1,1,3,0,0,0.9872,orders (customer_id),1.0000,0.2501,21.2498
+S41,BEAM,8,10,1,1,1,3,0,0,0.9872,orders (customer_id),1.0000,0.2245,19.4654
+S42,FULL,0,0,1,2,2,4,0,0,0.9796,orders (customer_id),,0.0977,31.3195
+S42,SINGLE,0,0,1,2,2,4,0,0,0.9796,orders (customer_id),1.0000,0.1433,29.5971
+S42,BEAM,2,3,1,2,2,4,0,0,0.9796,orders (customer_id),1.0000,0.3607,28.8759
+S42,BEAM,2,5,1,2,2,4,0,0,0.9796,orders (customer_id),1.0000,0.2890,29.1554
+S42,BEAM,2,10,1,2,2,4,0,0,0.9796,orders (customer_id),1.0000,0.3136,28.2628
+S42,BEAM,4,3,1,2,2,4,0,0,0.9796,orders (customer_id),1.0000,0.2563,27.2131
+S42,BEAM,4,5,1,2,2,4,0,0,0.9796,orders (customer_id),1.0000,0.2987,27.7764
+S42,BEAM,4,10,1,2,2,4,0,0,0.9796,orders (customer_id),1.0000,0.4623,26.1682
+S42,BEAM,8,3,1,2,2,4,0,0,0.9796,orders (customer_id),1.0000,0.3104,27.1426
+S42,BEAM,8,5,1,2,2,4,0,0,0.9796,orders (customer_id),1.0000,0.4115,26.8221
+S42,BEAM,8,10,1,2,2,4,0,0,0.9796,orders (customer_id),1.0000,0.2555,27.3315
+S43,FULL,0,0,2,3,3,5,0,0,0.0000,"order_items (order_id, product_id)",,0.1328,39.4579
+S43,SINGLE,0,0,2,1,1,3,0,0,0.0000,order_items (product_id),,0.1166,20.4143
+S43,BEAM,2,3,2,3,3,5,0,0,0.0000,"order_items (order_id, product_id)",,0.3486,42.0295
+S43,BEAM,2,5,2,3,3,5,0,0,0.0000,"order_items (order_id, product_id)",,0.3417,38.7364
+S43,BEAM,2,10,2,3,3,5,0,0,0.0000,"order_items (order_id, product_id)",,0.3431,38.0983
+S43,BEAM,4,3,2,3,3,5,0,0,0.0000,"order_items (order_id, product_id)",,0.3557,40.8252
+S43,BEAM,4,5,2,3,3,5,0,0,0.0000,"order_items (order_id, product_id)",,0.3262,40.8429
+S43,BEAM,4,10,2,3,3,5,0,0,0.0000,"order_items (order_id, product_id)",,0.4079,39.6793
+S43,BEAM,8,3,2,3,3,5,0,0,0.0000,"order_items (order_id, product_id)",,0.6140,38.3068
+S43,BEAM,8,5,2,3,3,5,0,0,0.0000,"order_items (order_id, product_id)",,0.3229,40.7449
+S43,BEAM,8,10,2,3,3,5,0,0,0.0000,"order_items (order_id, product_id)",,0.3342,40.4829
+S44,FULL,0,0,1,1,1,3,0,0,0.9828,customers (email),,0.0545,19.8411
+S44,SINGLE,0,0,1,1,1,3,0,0,0.9828,customers (email),1.0000,0.0888,18.3740
+S44,BEAM,2,3,1,1,1,3,0,0,0.9828,customers (email),1.0000,0.1838,19.3314
+S44,BEAM,2,5,1,1,1,3,0,0,0.9828,customers (email),1.0000,0.2126,19.1342
+S44,BEAM,2,10,1,1,1,3,0,0,0.9828,customers (email),1.0000,0.2035,19.1454
+S44,BEAM,4,3,1,1,1,3,0,0,0.9828,customers (email),1.0000,0.2879,18.6012
+S44,BEAM,4,5,1,1,1,3,0,0,0.9828,customers (email),1.0000,0.2035,18.0227
+S44,BEAM,4,10,1,1,1,3,0,0,0.9828,customers (email),1.0000,0.2150,18.2460
+S44,BEAM,8,3,1,1,1,3,0,0,0.9828,customers (email),1.0000,0.2337,17.2874
+S44,BEAM,8,5,1,1,1,3,0,0,0.9828,customers (email),1.0000,0.2219,18.4826
+S44,BEAM,8,10,1,1,1,3,0,0,0.9828,customers (email),1.0000,0.2500,18.1671

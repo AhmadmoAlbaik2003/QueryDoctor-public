@@ -1,0 +1,13 @@
+id	kind
+U01	update
+U02	delete
+U03	insert
+U04	cte
+U05	subquery
+U06	locking
+U07	several
+U08	or-condition
+U09	outer-join
+U10	function
+U11	parameter
+U12	unknown-table

@@ -1,0 +1,82 @@
+Completed
+ No new index is expected to help this query.
+ PostgreSQL 18.7, HypoPG 1.4.6
+ SELECT supplier.s_name
+FROM supplier, lineitem l1, orders, nation
+WHERE supplier.s_suppkey = l1.l_suppkey
+ AND orders.o_orderkey = l1.l_orderkey
+ AND orders.o_orderstatus = 'F'
+ AND supplier.s_nationkey = nation.n_nationkey
+ AND nation.n_name = 'SAUDI ARABIA'
+ Suggested indexes
+ None.
+ Findings
+ No problem found in the plan.
+ Current plan, estimated
+ The cost of a step includes the steps below it. A Seq Scan reads the whole table.
+ Step
+ Total cost
+ Estimated rows
+ Gather 
+ 201,386.72
+ 117,797
+ Hash Join 
+ 188,607.02
+ 49,082
+ Seq Scan on orders 
+ 34,716.50
+ 306,854
+ Hash 
+ 151,285.69
+ 99,970
+ Hash Join 
+ 151,285.69
+ 99,970
+ Seq Scan on lineitem 
+ 140,549.06
+ 2,500,506
+ Hash 
+ 355.02
+ 400
+ Hash Join 
+ 355.02
+ 400
+ Seq Scan on supplier 
+ 323.00
+ 10,000
+ Hash 
+ 1.31
+ 1
+ Seq Scan on nation 
+ 1.31
+ 1
+ 16 indexes not suggested, with reasons
+ supplier (s_suppkey) The existing index supplier_pkey already does this job.
+ lineitem (l_orderkey) The existing index lineitem_pkey already does this job.
+ orders (o_orderkey) The existing index orders_pkey already does this job.
+ nation (n_nationkey) The existing index nation_pkey already does this job.
+ orders (o_orderstatus, o_orderkey) Better candidates already reached the limit of 3.
+ supplier (s_nationkey, s_suppkey) Better candidates already reached the limit of 3.
+ lineitem (l_suppkey, l_orderkey) Better candidates already reached the limit of 3.
+ nation (n_nationkey, n_name) Better candidates already reached the limit of 3.
+ supplier (s_nationkey) Better candidates already reached the limit of 3.
+ supplier (s_suppkey, s_nationkey) Better candidates already reached the limit of 3.
+ orders (o_orderkey, o_orderstatus) Better candidates already reached the limit of 3.
+ lineitem (l_orderkey, l_suppkey) Better candidates already reached the limit of 3.
+ lineitem (l_suppkey) Better candidates already reached the limit of 3.
+ nation (n_name) Tested, but the planner would not use it.
+ orders (o_orderstatus) Tested, but the planner would not use it.
+ nation (n_name, n_nationkey) Tested, but the planner would not use it.
+ Time and effort
+ 6 plans requested from PostgreSQL, 187 ms in total.
+ checking the statement: 11.7 ms
+ checking the conditions: 0.1 ms
+ connecting: 25.0 ms
+ reading tables and indexes: 49.2 ms
+ asking for the plan: 20.7 ms
+ looking for problems: 0.4 ms
+ searching for indexes: 4.8 ms
+ choosing which indexes to test: 2.3 ms
+ testing indexes: 72.5 ms
+ ranking: 0.0 ms
+ writing the report: 0.0 ms

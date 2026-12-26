@@ -1,0 +1,32 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.04,
+      "Total Cost": 35.09,
+      "Plan Rows": 20,
+      "Plan Width": 22,
+      "Disabled": false,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "<13576>btree_orders_customer_id_status_created_at",
+          "Relation Name": "orders",
+          "Alias": "orders",
+          "Startup Cost": 0.04,
+          "Total Cost": 3844.94,
+          "Plan Rows": 2194,
+          "Plan Width": 22,
+          "Disabled": false,
+          "Index Cond": "((customer_id = 128) AND (status = 'PAID'::text) AND (created_at >= '2026-01-01 00:00:00+00'::timestamp with time zone))"
+        }
+      ]
+    }
+  }
+]

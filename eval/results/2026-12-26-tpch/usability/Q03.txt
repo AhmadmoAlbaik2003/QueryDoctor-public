@@ -1,0 +1,13 @@
+Not supported
+ GROUP BY and HAVING are not supported.
+ No database connection
+ SELECT l_orderkey, sum(l_extendedprice * (1 - l_discount)) AS revenue, o_orderdate, o_shippriority
+FROM customer, orders, lineitem
+WHERE c_mktsegment = 'BUILDING' AND c_custkey = o_custkey AND l_orderkey = o_orderkey
+ AND o_orderdate &#60; DATE '1995-03-15' AND l_shipdate &#62; DATE '1995-03-15'
+GROUP BY l_orderkey, o_orderdate, o_shippriority
+ORDER BY revenue DESC, o_orderdate
+LIMIT 10
+ Time and effort
+ 0 plans requested from PostgreSQL, 5 ms in total.
+ checking the statement: 5.5 ms

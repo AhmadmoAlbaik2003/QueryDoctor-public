@@ -1,0 +1,34 @@
+statement,method,beam_width,budget,usable_columns,pool,tested,planner_calls,search_limit_dropped,budget_dropped,best_reduction,best_index,share_of_full,generate_ms,test_ms
+H01,FULL,0,0,3,15,15,17,0,0,0.4855,"lineitem (l_returnflag, l_linestatus, l_shipdate)",,28.4418,437.8403
+H01,SINGLE,0,0,3,3,3,5,0,0,0.0000,lineitem (l_shipdate),0.0000,1.4163,94.5569
+H01,BEAM,2,3,3,4,3,5,2,1,0.4855,"lineitem (l_returnflag, l_linestatus, l_shipdate)",1.0000,50.4612,78.0539
+H01,BEAM,2,5,3,4,4,6,2,0,0.4855,"lineitem (l_returnflag, l_linestatus, l_shipdate)",1.0000,5.3884,114.6162
+H01,BEAM,2,10,3,4,4,6,2,0,0.4855,"lineitem (l_returnflag, l_linestatus, l_shipdate)",1.0000,4.5733,107.2014
+H01,BEAM,4,3,3,5,3,5,0,2,0.4855,"lineitem (l_returnflag, l_linestatus, l_shipdate)",1.0000,4.3252,69.2603
+H01,BEAM,4,5,3,5,5,7,0,0,0.4855,"lineitem (l_returnflag, l_linestatus, l_shipdate)",1.0000,4.0590,105.1181
+H01,BEAM,4,10,3,5,5,7,0,0,0.4855,"lineitem (l_returnflag, l_linestatus, l_shipdate)",1.0000,4.1210,107.3991
+H01,BEAM,8,3,3,5,3,5,0,2,0.4855,"lineitem (l_returnflag, l_linestatus, l_shipdate)",1.0000,3.4218,65.1975
+H01,BEAM,8,5,3,5,5,7,0,0,0.4855,"lineitem (l_returnflag, l_linestatus, l_shipdate)",1.0000,2.8102,110.7076
+H01,BEAM,8,10,3,5,5,7,0,0,0.4855,"lineitem (l_returnflag, l_linestatus, l_shipdate)",1.0000,3.2086,112.3408
+H07,FULL,0,0,3,23,23,25,0,0,0.0021,"customer (c_custkey, c_nationkey)",,7.0251,589.1347
+H07,SINGLE,0,0,3,5,5,7,0,0,0.0000,supplier (s_nationkey),,1.8523,116.6536
+H07,BEAM,2,3,3,15,3,5,6,12,0.0001,"supplier (s_nationkey, s_suppkey)",,7.0853,87.0620
+H07,BEAM,2,5,3,15,5,7,6,10,0.0021,"customer (c_nationkey, c_custkey)",,8.1139,131.4770
+H07,BEAM,2,10,3,15,10,12,6,5,0.0021,"customer (c_custkey, c_nationkey)",,7.8473,244.0520
+H07,BEAM,4,3,3,19,3,5,4,16,0.0000,"lineitem (l_suppkey, l_shipdate)",,7.9031,90.6216
+H07,BEAM,4,5,3,19,5,7,4,14,0.0021,"customer (c_nationkey, c_custkey)",,4.9711,110.8726
+H07,BEAM,4,10,3,19,10,12,4,9,0.0021,"customer (c_custkey, c_nationkey)",,5.0596,192.2193
+H07,BEAM,8,3,3,23,3,5,0,20,0.0000,"lineitem (l_suppkey, l_orderkey, l_shipdate)",,4.5279,59.1954
+H07,BEAM,8,5,3,23,5,7,0,18,0.0021,"customer (c_nationkey, c_custkey)",,4.9153,94.3102
+H07,BEAM,8,10,3,23,10,12,0,13,0.0021,"customer (c_custkey, c_nationkey)",,3.4684,235.6391
+H09,FULL,0,0,3,20,20,22,0,0,0.0011,"supplier (s_suppkey, s_nationkey)",,3.5847,399.1880
+H09,SINGLE,0,0,3,5,5,7,0,0,0.0000,supplier (s_nationkey),,0.5337,95.0236
+H09,BEAM,2,3,3,12,3,5,6,9,0.0011,"supplier (s_suppkey, s_nationkey)",,3.9020,75.9870
+H09,BEAM,2,5,3,12,5,7,6,7,0.0011,"supplier (s_suppkey, s_nationkey)",,2.8256,124.0237
+H09,BEAM,2,10,3,12,10,12,6,2,0.0011,"supplier (s_suppkey, s_nationkey)",,3.1432,196.6507
+H09,BEAM,4,3,3,16,3,5,4,13,0.0011,"supplier (s_suppkey, s_nationkey)",,3.4242,65.5862
+H09,BEAM,4,5,3,16,5,7,4,11,0.0011,"supplier (s_suppkey, s_nationkey)",,3.4336,107.0568
+H09,BEAM,4,10,3,16,10,12,4,6,0.0011,"supplier (s_suppkey, s_nationkey)",,2.2141,220.7796
+H09,BEAM,8,3,3,20,3,5,0,17,0.0011,"supplier (s_suppkey, s_nationkey)",,3.4601,76.2852
+H09,BEAM,8,5,3,20,5,7,0,15,0.0011,"supplier (s_suppkey, s_nationkey)",,3.3980,101.0400
+H09,BEAM,8,10,3,20,10,12,0,10,0.0011,"supplier (s_suppkey, s_nationkey)",,2.7082,174.8166

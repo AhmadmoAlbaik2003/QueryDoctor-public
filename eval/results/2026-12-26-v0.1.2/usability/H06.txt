@@ -1,0 +1,57 @@
+Completed
+ None of the tested indexes is expected to help this query, but not all were tested.
+ PostgreSQL 18.7, HypoPG 1.4.6
+ SELECT l_extendedprice, l_discount
+FROM lineitem
+WHERE l_shipdate &#62;= DATE '1994-01-01'
+ AND l_shipdate &#60; DATE '1995-01-01'
+ AND l_discount BETWEEN 0.05 AND 0.07
+ AND l_quantity &#60; 24
+ Suggested indexes
+ None. 10 more possible indexes were not tested. To test more, raise the setting "Planner Call Budget" of QueryDoctor.
+ Findings
+ Whole table read for a few rows
+ PostgreSQL reads all of lineitem (about 6,001,215 rows) to keep about 117,058. An index on the filtered columns may avoid that, unless the estimate is wrong.
+ l_shipdate &#62;= DATE '1994-01-01' 
+ l_shipdate &#60; DATE '1995-01-01' 
+ l_discount BETWEEN 0.05 AND 0.07 
+ l_quantity &#60; 24 
+ Rule SeqScanSelectiveFilter, plan step Gather › Seq Scan
+ Current plan, estimated
+ The cost of a step includes the steps below it. A Seq Scan reads the whole table.
+ Step
+ Total cost
+ Estimated rows
+ Gather 
+ 184,511.09
+ 117,057
+ Seq Scan on lineitem 
+ 171,805.39
+ 48,774
+ 13 indexes not suggested, with reasons
+ lineitem (l_shipdate, l_discount) Other keys with as many columns fit the query better.
+ lineitem (l_shipdate, l_quantity) Other keys with as many columns fit the query better.
+ lineitem (l_discount, l_quantity) Not tested, because the limit of 3 indexes per query was reached.
+ lineitem (l_discount, l_shipdate) Not tested, because the limit of 3 indexes per query was reached.
+ lineitem (l_quantity, l_discount) Not tested, because the limit of 3 indexes per query was reached.
+ lineitem (l_quantity, l_shipdate) Not tested, because the limit of 3 indexes per query was reached.
+ lineitem (l_discount, l_quantity, l_shipdate) Not tested, because the limit of 3 indexes per query was reached.
+ lineitem (l_discount, l_shipdate, l_quantity) Not tested, because the limit of 3 indexes per query was reached.
+ lineitem (l_quantity, l_discount, l_shipdate) Not tested, because the limit of 3 indexes per query was reached.
+ lineitem (l_quantity, l_shipdate, l_discount) Not tested, because the limit of 3 indexes per query was reached.
+ lineitem (l_discount) Tested, but the planner would not use it.
+ lineitem (l_quantity) Tested, but the planner would not use it.
+ lineitem (l_shipdate) Tested, but the planner would not use it.
+ Time and effort
+ 6 plans requested from PostgreSQL, 550 ms in total.
+ checking the statement: 96.0 ms
+ checking the conditions: 2.4 ms
+ connecting: 256.3 ms
+ reading tables and indexes: 33.9 ms
+ asking for the plan: 26.6 ms
+ looking for problems: 6.4 ms
+ searching for indexes: 38.6 ms
+ choosing which indexes to test: 14.4 ms
+ testing indexes: 73.0 ms
+ ranking: 0.5 ms
+ writing the report: 2.1 ms

@@ -1,0 +1,22 @@
+Q01: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 170 ms 
+Q02: QueryDoctor report: UNSUPPORTED   The column s_acctbal needs a table name or alias in front of it, because the query reads several tables.   at line 1: s_acctbal  0 planner calls, 196 ms 
+Q03: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 192 ms 
+Q04: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 164 ms 
+Q05: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 206 ms 
+Q06: QueryDoctor report: UNSUPPORTED   Only columns can be selected, but the SELECT list has a function call.   at line 1: sum(l_extendedprice * l_discount)  0 planner calls, 208 ms 
+Q07: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 203 ms 
+Q08: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 140 ms 
+Q09: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 210 ms 
+Q10: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 150 ms 
+Q11: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 145 ms 
+Q12: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 158 ms 
+Q13: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 92 ms 
+Q14: QueryDoctor report: UNSUPPORTED   Only columns can be selected, but the SELECT list has an unsupported expression.  0 planner calls, 117 ms 
+Q15: QueryDoctor report: UNSUPPORTED   WITH queries (CTEs) are not supported.  0 planner calls, 102 ms 
+Q16: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 107 ms 
+Q17: QueryDoctor report: UNSUPPORTED   Only columns can be selected, but the SELECT list has an unsupported expression.  0 planner calls, 110 ms 
+Q18: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 111 ms 
+Q19: QueryDoctor report: UNSUPPORTED   Only columns can be selected, but the SELECT list has a function call.   at line 1: sum(l_extendedprice * (1 - l_discount))  0 planner calls, 129 ms 
+Q20: QueryDoctor report: UNSUPPORTED   The column s_name needs a table name or alias in front of it, because the query reads several tables.   at line 1: s_name  0 planner calls, 154 ms 
+Q21: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 109 ms 
+Q22: QueryDoctor report: UNSUPPORTED   GROUP BY and HAVING are not supported.  0 planner calls, 113 ms 

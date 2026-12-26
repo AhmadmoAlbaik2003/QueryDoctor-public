@@ -1,0 +1,8 @@
+{
+  "AnalysisStatus" : [ "COMPLETED", "PARTIAL", "UNSUPPORTED", "FAILED", "CANCELLED" ],
+  "FindingSeverity" : [ "INFO", "WARNING" ],
+  "EvidenceLevel" : [ "E1_HEURISTIC", "E2_HYPOTHETICAL", "E3_BENCHMARKED" ],
+  "Confidence" : [ "LOW", "MEDIUM", "HIGH" ],
+  "EvidenceKind" : [ "ESTIMATED", "MEASURED" ],
+  "AnalysisStage" : [ "VALIDATE", "CHECK_SQL_RULES", "CONNECT", "READ_CATALOG", "READ_PLAN", "DIAGNOSE", "GENERATE_CANDIDATES", "PRUNE_CANDIDATES", "TEST_CANDIDATES", "RANK", "REPORT" ]
+}

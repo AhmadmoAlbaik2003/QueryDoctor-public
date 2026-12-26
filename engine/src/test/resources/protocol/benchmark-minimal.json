@@ -1,0 +1,11 @@
+{
+  "requestId" : "r1",
+  "status" : "FAILED",
+  "problem" : {
+    "message" : "Not a benchmark database."
+  },
+  "runs" : 30,
+  "results" : [ ],
+  "limitations" : [ ],
+  "elapsedMillis" : 3.0
+}

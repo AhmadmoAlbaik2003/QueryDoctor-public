@@ -1,0 +1,10 @@
+column,cells,observed,expected,kappa
+full_scan_few_rows,44,1.0000,0.5165,1.0000
+sort_for_limit,44,1.0000,0.8347,1.0000
+estimate_gap,44,1.0000,0.8729,1.0000
+many_join_lookups,44,1.0000,0.9556,1.0000
+bitmap_scan_could_be_better,44,1.0000,0.7986,1.0000
+limit_without_order,44,1.0000,0.9556,1.0000
+missing_join_condition,44,1.0000,0.9556,1.0000
+not_equal_condition,44,1.0000,0.9556,1.0000
+all,352,1.0000,0.8255,1.0000

@@ -1,0 +1,151 @@
+{
+  "requestId" : "r1",
+  "status" : "COMPLETED",
+  "analysis" : {
+    "requestId" : "r1",
+    "documentVersion" : 7,
+    "status" : "COMPLETED",
+    "database" : {
+      "serverVersion" : "18.7",
+      "hypoPgVersion" : "1.4.6"
+    },
+    "baseline" : {
+      "evidenceKind" : "MEASURED",
+      "root" : {
+        "nodeType" : "Limit",
+        "startupCost" : 2743.38,
+        "totalCost" : 2743.43,
+        "estimatedRows" : 20.0,
+        "children" : [ {
+          "nodeType" : "Index Scan",
+          "relationName" : "orders",
+          "indexName" : "orders_pkey",
+          "startupCost" : 0.42,
+          "totalCost" : 2700.5,
+          "estimatedRows" : 2194.0,
+          "actualRowsPerLoop" : 2201.5,
+          "actualLoops" : 3.0,
+          "children" : [ ]
+        } ]
+      }
+    },
+    "findings" : [ {
+      "ruleId" : "SortUnderLimit",
+      "nodePath" : "Limit/Sort",
+      "severity" : "WARNING",
+      "evidence" : "Sorts 2,194 rows to keep 20.",
+      "sources" : [ {
+        "start" : 68,
+        "end" : 92
+      } ]
+    }, {
+      "ruleId" : "NotEqualCondition",
+      "severity" : "INFO",
+      "evidence" : "Shown over two lines.",
+      "sources" : [ {
+        "start" : 28,
+        "end" : 67
+      } ]
+    } ],
+    "recommendations" : [ {
+      "candidate" : {
+        "table" : "orders",
+        "keys" : "(customer_id, status, created_at DESC)",
+        "ddl" : "CREATE INDEX ON orders (customer_id, status, created_at DESC);",
+        "rationale" : "Equality first, then the order."
+      },
+      "evidenceLevel" : "E2_HYPOTHETICAL",
+      "confidence" : "MEDIUM",
+      "evaluation" : {
+        "status" : "EVALUATED",
+        "baselineRootCost" : 2743.43,
+        "candidateRootCost" : 35.09,
+        "estimatedSizeBytes" : 4943052,
+        "reduction" : 0.9872094421946249,
+        "candidateUsedInPlan" : true
+      },
+      "warnings" : [ "Updates will become slower." ]
+    }, {
+      "candidate" : {
+        "table" : "orders",
+        "keys" : "(customer_id)",
+        "ddl" : "CREATE INDEX ON orders (customer_id);",
+        "rationale" : "Finds the rows of one customer."
+      },
+      "evidenceLevel" : "E1_HEURISTIC",
+      "confidence" : "LOW",
+      "evaluation" : {
+        "status" : "FAILED",
+        "candidateUsedInPlan" : false
+      },
+      "warnings" : [ ]
+    } ],
+    "dropped" : [ {
+      "candidate" : {
+        "table" : "orders",
+        "keys" : "(status)",
+        "ddl" : "CREATE INDEX ON orders (status);",
+        "rationale" : "Finds the rows of one status."
+      },
+      "reason" : "NO_SHOWN_BENEFIT",
+      "detail" : "The gain is too small.",
+      "evaluation" : {
+        "status" : "EVALUATED",
+        "baselineRootCost" : 2743.43,
+        "candidateRootCost" : 2740.0,
+        "estimatedSizeBytes" : 4943052,
+        "reduction" : 0.0012502597113831359,
+        "candidateUsedInPlan" : true
+      }
+    } ],
+    "limitations" : [ "Costs are planner estimates, not run times." ],
+    "metrics" : {
+      "plannerCalls" : 5,
+      "stageMillis" : {
+        "VALIDATE" : 1.5,
+        "TEST_CANDIDATES" : 1234.0
+      }
+    }
+  },
+  "runs" : 30,
+  "results" : [ {
+    "recommendation" : {
+      "candidate" : {
+        "table" : "orders",
+        "keys" : "(customer_id, status, created_at DESC)",
+        "ddl" : "CREATE INDEX ON orders (customer_id, status, created_at DESC);",
+        "rationale" : "Equality first, then the order."
+      },
+      "evidenceLevel" : "E3_BENCHMARKED",
+      "confidence" : "HIGH",
+      "evaluation" : {
+        "status" : "EVALUATED",
+        "baselineRootCost" : 2743.43,
+        "candidateRootCost" : 35.09,
+        "estimatedSizeBytes" : 4943052,
+        "reduction" : 0.9872094421946249,
+        "candidateUsedInPlan" : true
+      },
+      "warnings" : [ "Measured on the benchmark database." ]
+    },
+    "without" : {
+      "medianMillis" : 20.0,
+      "lowerQuartileMillis" : 19.5,
+      "upperQuartileMillis" : 21.25
+    },
+    "with" : {
+      "medianMillis" : 1.0,
+      "lowerQuartileMillis" : 0.5,
+      "upperQuartileMillis" : 1.5
+    },
+    "measuredReduction" : 0.95,
+    "costWithout" : 2743.43,
+    "costWith" : 36.5,
+    "indexUsed" : true,
+    "sizeBytes" : 4943052,
+    "rows" : 20,
+    "directionAgrees" : true
+  } ],
+  "limitations" : [ "One index was not measured." ],
+  "elapsedMillis" : 41500.0
+}

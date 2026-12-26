@@ -1,0 +1,68 @@
+# Runs the tests and code checks after every push. The tests in a real VS Code are not part of it:
+# scripts/test-all.ps1 runs them on Windows, the only system with a package.
+name: CI
+
+on:
+  push:
+    branches: [master, architecture-and-report]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  java:
+    name: Engine and evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21 # The oldest supported version. Development uses a newer one.
+          cache: maven
+      - name: Build the test database
+        run: docker build --tag querydoctor-db:18 db
+      - name: Compile strictly, test, check coverage, look for bugs
+        run: mvn --batch-mode --no-transfer-progress verify -Pintegration,quality -Dmaven.compiler.failOnWarning=true
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: java-reports
+          path: |
+            */target/surefire-reports
+            */target/failsafe-reports
+          retention-days: 7
+
+  extension:
+    name: Extension
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - name: Build the engine
+        run: mvn --batch-mode --no-transfer-progress -f engine/pom.xml package -DskipTests
+      - name: Check types and lint, then test
+        working-directory: extension
+        run: |
+          npm ci
+          npm run coverage
+      - name: Look for vulnerable packages
+        working-directory: extension
+        run: npm audit --audit-level=high

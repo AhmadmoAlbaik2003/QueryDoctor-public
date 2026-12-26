@@ -1,0 +1,16 @@
+{
+  "requestId" : "r1",
+  "documentVersion" : 7,
+  "status" : "FAILED",
+  "problem" : {
+    "message" : "No connection."
+  },
+  "findings" : [ ],
+  "recommendations" : [ ],
+  "dropped" : [ ],
+  "limitations" : [ ],
+  "metrics" : {
+    "plannerCalls" : 0,
+    "stageMillis" : { }
+  }
+}

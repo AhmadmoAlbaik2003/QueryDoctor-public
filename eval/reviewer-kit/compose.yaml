@@ -1,0 +1,22 @@
+# The database for the reviewers, separate from the test database of the project.
+name: qd-reviewer
+services:
+  db:
+    build: db
+    container_name: qd-reviewer
+    ports: ["127.0.0.1:5434:5432"]
+    environment:
+      POSTGRES_PASSWORD: dev-admin
+      QD_READER_PASSWORD: dev-reader
+      QD_BENCH_PASSWORD: dev-bench
+      QD_DATABASES: qd_small:100000 qd_plain:100000 # For the tryout of QueryDoctor after the labels.
+      QD_BENCH_DATABASES: qd_eval:1000000
+      QD_BENCH_ID: eval
+    shm_size: 512mb
+    volumes: ["data:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 5s
+      start_period: 10m
+volumes:
+  data:

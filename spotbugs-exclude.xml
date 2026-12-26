@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Warnings of SpotBugs that were checked and are no problem here. Each entry says why. -->
+<FindBugsFilter>
+  <Match>
+    <!-- EXPLAIN and CREATE INDEX take no parameters. The text comes from CheckedStatement, or its names
+         are quoted by PostgreSQL (quote_ident). docs/security-tests.md covers this. -->
+    <Package name="com.querydoctor.db"/>
+    <Bug pattern="SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE,SQL_PREPARED_STATEMENT_GENERATED_FROM_NONCONSTANT_STRING"/>
+  </Match>
+  <Match>
+    <!-- SessionManager calls initialize() before any other thread can know the session. -->
+    <Class name="com.querydoctor.db.DatabaseSession"/>
+    <Method name="initialize"/>
+    <Bug pattern="AT_STALE_THREAD_WRITE_OF_PRIMITIVE"/>
+  </Match>
+  <Match>
+    <!-- Only the root of a drive has no name and no parent, and it is never one of these files. -->
+    <Package name="com.querydoctor.eval"/>
+    <Bug pattern="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"/>
+  </Match>
+</FindBugsFilter>

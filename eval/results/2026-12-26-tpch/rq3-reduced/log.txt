@@ -1,0 +1,20 @@
+H02 COMPLETED, 0 indexes, 0.7 s
+H03 COMPLETED, 1 indexes, 11.5 s
+H04 COMPLETED, 2 indexes, 5.4 s
+H05 COMPLETED, 1 indexes, 8.3 s
+H06 COMPLETED, 0 indexes, 0.1 s
+H08 COMPLETED, 0 indexes, 0.2 s
+H10 COMPLETED, 0 indexes, 0.2 s
+H11 COMPLETED, 1 indexes, 1.9 s
+H12 COMPLETED, 0 indexes, 0.2 s
+H14 COMPLETED, 2 indexes, 31.5 s
+H15 COMPLETED, 2 indexes, 29.5 s
+H16 COMPLETED, 0 indexes, 0.1 s
+H17 COMPLETED, 1 indexes, 6.4 s
+H18 COMPLETED, 1 indexes, 4.0 s
+H20 COMPLETED, 0 indexes, 0.1 s
+H21 COMPLETED, 0 indexes, 0.2 s
+11 indexes measured, 11 with a HypoPG prediction
+Direction agrees: 7 of 11 (0.64)
+Spearman rank correlation: 0.33
+Slowdowns: 4 (clear: 4); real index not used: 0

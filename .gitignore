@@ -1,0 +1,15 @@
+# Build output
+target/
+node_modules/
+out/
+dist/
+*.vsix
+
+# Local settings and secrets
+.env
+.idea/
+*.iml
+
+# Word lock files
+~$*
+

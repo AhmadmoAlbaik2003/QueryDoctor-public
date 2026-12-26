@@ -1,0 +1,12 @@
+statement,index,predicted_reduction,real_cost_reduction,measured_reduction,median_without_ms,iqr_without_ms,median_with_ms,iqr_with_ms,index_used,direction_agrees,slowdown,clear_slowdown,confidence
+H03,"lineitem (l_orderkey, l_shipdate)",0.1871,0.0577,0.3839,425.6204,29.0516,262.2035,17.9646,true,true,false,false,HIGH
+H04,"orders (o_orderpriority, o_orderdate)",0.9429,0.9466,0.7794,63.8791,5.6288,14.0932,1.5295,true,true,false,false,HIGH
+H04,orders (o_orderdate),0.2635,0.2730,-0.3612,70.5511,6.4691,96.0367,4.0015,true,false,true,true,LOW
+H05,"orders (o_custkey, o_orderdate)",0.2274,0.1872,-0.1899,260.1396,14.9973,309.5308,10.7573,true,false,true,true,LOW
+H11,partsupp (ps_suppkey),0.8349,0.8389,0.5104,69.9939,8.3196,34.2683,1.8384,true,true,false,false,HIGH
+H14,lineitem (l_shipdate),0.2539,0.2576,-1.1674,319.9525,31.7420,693.4778,17.6970,true,false,true,true,LOW
+H14,"lineitem (l_shipdate, l_partkey)",0.2525,0.2540,-1.0522,331.7231,31.0323,680.7568,14.2208,true,false,true,true,LOW
+H15,lineitem (l_shipdate),0.0264,0.0361,0.0709,484.4698,22.3366,450.1092,15.2513,true,true,false,false,HIGH
+H15,"lineitem (l_shipdate, l_suppkey)",0.0229,0.0272,0.0467,475.6119,33.4820,453.4239,33.0104,true,true,false,false,MEDIUM
+H17,"part (p_brand, p_container)",0.0306,0.0306,0.0464,226.2635,11.0219,215.7640,5.1732,true,true,false,false,HIGH
+H18,"orders (o_totalprice DESC, o_orderdate)",0.9996,0.9996,0.9929,224.8382,11.1075,1.5886,0.2503,true,true,false,false,HIGH

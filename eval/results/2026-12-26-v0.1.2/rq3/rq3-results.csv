@@ -1,0 +1,52 @@
+statement,index,predicted_reduction,real_cost_reduction,measured_reduction,median_without_ms,iqr_without_ms,median_with_ms,iqr_with_ms,index_used,direction_agrees,slowdown,clear_slowdown,confidence
+S01,orders (customer_id),0.9863,0.9863,0.9523,21.9118,0.8614,1.0446,0.2228,true,true,false,false,HIGH
+S02,orders (customer_id),0.9863,0.9863,0.9520,21.2905,0.5865,1.0221,0.2018,true,true,false,false,HIGH
+S03,orders (customer_id),0.4495,0.4703,0.1948,29.5505,3.1558,23.7948,1.6373,true,true,false,false,HIGH
+S04,"orders (customer_id, status)",0.9921,0.9921,0.9604,24.0623,0.7193,0.9522,0.2151,true,true,false,false,HIGH
+S04,orders (customer_id),0.9872,0.9872,0.9597,23.6125,0.4396,0.9518,0.1351,true,true,false,false,HIGH
+S05,"orders (customer_id, status)",0.9921,0.9921,0.9570,23.0285,1.5156,0.9892,0.1675,true,true,false,false,HIGH
+S05,orders (customer_id),0.9872,0.9872,0.9554,25.1865,2.4594,1.1229,0.2594,true,true,false,false,HIGH
+S06,"orders (customer_id, status)",0.4521,0.4684,0.2406,34.6864,3.9656,26.3410,3.2165,true,true,false,false,HIGH
+S06,orders (customer_id),0.4302,0.4516,0.1154,32.1883,4.3585,28.4724,3.1604,true,true,false,false,HIGH
+S07,"orders (customer_id, created_at DESC)",0.9932,0.9932,0.9929,140.1557,13.4449,1.0017,0.2570,true,true,false,false,HIGH
+S07,orders (customer_id),0.9823,0.9823,0.9925,136.0650,5.6404,1.0194,0.2253,true,true,false,false,HIGH
+S08,"orders (customer_id, created_at DESC)",0.9932,0.9932,0.9933,138.8354,12.7260,0.9330,0.1951,true,true,false,false,HIGH
+S08,orders (customer_id),0.9823,0.9823,0.9931,143.3593,16.1201,0.9937,0.2382,true,true,false,false,HIGH
+S10,"orders (customer_id, status, created_at DESC)",0.9961,0.9961,0.9859,69.3134,2.1011,0.9769,0.1753,true,true,false,false,HIGH
+S10,"orders (customer_id, created_at DESC)",0.9937,0.9937,0.9858,68.4504,1.2288,0.9713,0.2633,true,true,false,false,HIGH
+S11,"orders (customer_id, status, created_at DESC)",0.9961,0.9961,0.9863,72.1557,2.2177,0.9897,0.2053,true,true,false,false,HIGH
+S11,"orders (customer_id, created_at DESC)",0.9937,0.9937,0.9857,70.6063,1.3317,1.0089,0.1715,true,true,false,false,HIGH
+S18,"orders (status, created_at)",0.3975,0.4031,0.8435,121.5388,2.9059,19.0260,2.2059,true,true,false,false,HIGH
+S18,orders (status),0.3170,0.3623,0.7434,121.4087,2.5148,31.1570,1.9835,true,true,false,false,HIGH
+S19,"orders (region, status)",0.5084,0.5111,0.9569,20.4493,1.0701,0.8805,0.1691,true,true,false,false,HIGH
+S19,orders (status),0.3781,0.3981,0.7979,20.1108,0.6714,4.0642,0.4421,true,true,false,false,HIGH
+S20,"orders (region, status)",0.3378,0.3954,0.4032,77.2740,2.2220,46.1151,3.2724,true,true,false,false,HIGH
+S20,orders (status),0.1243,0.2301,0.1434,78.1406,3.0695,66.9348,2.8351,true,true,false,false,HIGH
+S22,orders (customer_id),0.9550,0.9549,0.9195,26.1215,0.4235,2.1017,0.2199,true,true,false,false,HIGH
+S22,customers (email),0.0285,0.0285,0.0370,27.1799,1.6883,26.1743,2.0116,true,true,false,false,MEDIUM
+S22,"customers (email, id)",0.0288,0.0288,0.0351,26.7512,1.1935,25.8127,1.3730,true,true,false,false,MEDIUM
+S23,orders (customer_id),0.9550,0.9549,0.9209,26.4668,0.9234,2.0934,0.2148,true,true,false,false,HIGH
+S23,customers (email),0.0285,0.0285,0.0301,26.2399,0.8200,25.4493,1.0199,true,true,false,false,MEDIUM
+S23,"customers (email, id)",0.0288,0.0288,0.0318,26.8549,1.0165,26.0004,1.4436,true,true,false,false,MEDIUM
+S24,orders (customer_id),0.9550,0.9549,0.1323,39.5163,3.2336,34.2871,2.9911,true,true,false,false,HIGH
+S24,customers (email),0.0285,0.0285,0.0130,42.5724,4.4885,42.0210,2.6013,true,false,false,false,LOW
+S24,"customers (email, id)",0.0288,0.0288,0.0112,40.4412,2.7725,39.9891,2.4459,true,false,false,false,LOW
+S28,"order_items (product_id, quantity)",0.9530,0.9532,0.9734,61.7818,5.8751,1.6444,0.2327,true,true,false,false,HIGH
+S28,order_items (product_id),0.8095,0.8102,0.9389,58.8330,5.1310,3.5925,0.6131,true,true,false,false,HIGH
+S28,order_items (quantity),0.0839,0.1900,-0.1775,58.2071,4.9401,68.5408,5.9188,true,false,true,true,LOW
+S29,"order_items (product_id, quantity)",0.8750,0.8755,0.9504,65.7890,4.4890,3.2629,0.4611,true,true,false,false,HIGH
+S29,order_items (product_id),0.8100,0.8107,0.9354,66.8193,4.6097,4.3185,0.5253,true,true,false,false,HIGH
+S30,"order_items (product_id, quantity)",0.8102,0.8111,0.9280,70.8584,5.1148,5.0992,0.5091,true,true,false,false,HIGH
+S30,order_items (product_id),0.8105,0.8112,0.9299,66.0780,4.0060,4.6330,0.4692,true,true,false,false,HIGH
+S31,orders (total_amount),0.9878,0.9880,0.9760,41.0313,6.2780,0.9857,0.2116,true,true,false,false,HIGH
+S32,orders (total_amount),0.9989,0.9989,0.9766,42.6371,1.9705,0.9956,0.2129,true,true,false,false,HIGH
+S33,orders (total_amount),0.9999,0.9999,0.9859,70.8600,5.8450,0.9990,0.2411,true,true,false,false,HIGH
+S34,"orders (region, status, total_amount DESC)",0.9973,0.9973,0.9501,21.2984,1.4820,1.0622,0.2142,true,true,false,false,HIGH
+S34,"orders (status, total_amount DESC)",0.9951,0.9950,-0.5261,20.3640,0.9433,31.0781,2.4491,true,false,true,true,LOW
+S35,"orders (region, status, total_amount DESC)",0.9981,0.9981,0.9601,28.6577,1.3687,1.1422,0.1638,true,true,false,false,HIGH
+S35,"orders (status, total_amount DESC)",0.9978,0.9978,0.9575,27.3803,0.9231,1.1627,0.2961,true,true,false,false,HIGH
+S36,"orders (region, status, total_amount DESC)",0.9990,0.9990,0.9649,33.0076,2.2060,1.1579,0.2073,true,true,false,false,HIGH
+S36,"orders (status, total_amount DESC)",0.9990,0.9990,0.9644,33.3391,1.7293,1.1855,0.2746,true,true,false,false,HIGH
+S41,orders (customer_id),0.9872,0.9872,0.9647,27.0081,0.6317,0.9544,0.1288,true,true,false,false,HIGH
+S42,orders (customer_id),0.9796,0.9795,0.9200,21.0333,1.0434,1.6832,0.3444,true,true,false,false,HIGH
+S44,customers (email),0.9828,0.9822,0.5576,1.7026,0.1332,0.7532,0.1057,true,true,false,false,HIGH

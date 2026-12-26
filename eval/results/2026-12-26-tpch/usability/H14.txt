@@ -1,0 +1,77 @@
+Completed
+ An index on lineitem (l_shipdate) lowers the estimated cost by 25.4%.
+ PostgreSQL 18.7, HypoPG 1.4.6
+ SELECT part.p_type, lineitem.l_extendedprice, lineitem.l_discount
+FROM lineitem, part
+WHERE lineitem.l_partkey = part.p_partkey
+ AND lineitem.l_shipdate &#62;= DATE '1995-09-01'
+ AND lineitem.l_shipdate &#60; DATE '1995-10-01'
+ Suggested indexes
+ No real index was built. Each one was tried alone as a hypothetical index: the PostgreSQL extension HypoPG lets the planner calculate as if the index existed. Costs are estimates in units of the planner, not run times. These are alternatives, best first. Usually one of them is enough. To measure one on a test copy, run "QueryDoctor: Benchmark a Suggested Index on a Test Database".
+ CREATE INDEX ON lineitem (l_shipdate); Copy 
+ Estimated cost
+ 168,223.67 → 125,519.11
+ Lower by
+ 25.4%
+ Estimated size
+ 132.9 MB
+ l_shipdate has a range condition. Related findings: Whole table read for a few rows.
+ Evidence E2 of 3: tested with a hypothetical index. Confidence: medium. Only a benchmark with the real index (E3) can make it high.
+ No index contains l_shipdate yet. Updates of this column will become slower, because PostgreSQL must then change the indexes too (no HOT update).
+ CREATE INDEX ON lineitem (l_shipdate, l_partkey); Copy 
+ Estimated cost
+ 168,223.67 → 125,747.11
+ Lower by
+ 25.3%
+ Estimated size
+ 166.1 MB
+ l_shipdate has a range condition; l_partkey joins another table. Related findings: Whole table read for a few rows.
+ Evidence E2 of 3: tested with a hypothetical index. Confidence: medium. Only a benchmark with the real index (E3) can make it high.
+ No index contains l_shipdate, l_partkey yet. Updates of these columns will become slower, because PostgreSQL must then change the indexes too (no HOT update).
+ Findings
+ Whole table read for a few rows
+ PostgreSQL reads all of lineitem (about 6,001,215 rows) to keep about 80,808. An index on the filtered columns may avoid that, unless the estimate is wrong.
+ lineitem.l_shipdate &#62;= DATE '1995-09-01' 
+ lineitem.l_shipdate &#60; DATE '1995-10-01' 
+ Rule SeqScanSelectiveFilter, plan step Gather › Hash Join › Seq Scan[0]
+ Current plan, estimated
+ The cost of a step includes the steps below it. A Seq Scan reads the whole table.
+ Step
+ Total cost
+ Estimated rows
+ Gather 
+ 168,223.67
+ 80,807
+ Hash Join 
+ 159,142.97
+ 33,670
+ Seq Scan on lineitem 
+ 153,051.59
+ 33,670
+ Hash 
+ 4,961.33
+ 83,333
+ Seq Scan on part 
+ 4,961.33
+ 83,333
+ Keep in mind
+ Costs are planner estimates, not run times.
+ Gains within 2 percentage points of each other count as equal. Among these, the index whose columns fit the conditions better comes first, even if it is larger.
+ Only this statement was looked at. Other queries and the cost of writes also matter for the decision.
+ 3 indexes not suggested, with reasons
+ part (p_partkey) The existing index part_pkey already does this job.
+ lineitem (l_partkey) Better candidates already reached the limit of 3.
+ lineitem (l_partkey, l_shipdate) Tested, but the planner would not use it.
+ Time and effort
+ 6 plans requested from PostgreSQL, 559 ms in total.
+ checking the statement: 94.9 ms
+ checking the conditions: 2.0 ms
+ connecting: 260.3 ms
+ reading tables and indexes: 42.5 ms
+ asking for the plan: 25.5 ms
+ looking for problems: 7.6 ms
+ searching for indexes: 35.0 ms
+ choosing which indexes to test: 8.8 ms
+ testing indexes: 69.9 ms
+ ranking: 3.6 ms
+ writing the report: 8.4 ms

@@ -1,0 +1,12 @@
+method  beta  P  statements  with gain  mean share  min share  share>=0.95  planner calls  test ms
+FULL       -  -           3          0           -          -            0           21.3    475.4
+SINGLE     -  -           3          1        0.00       0.00            0            6.3    102.1
+BEAM       2  3           3          1        1.00       1.00            1            5.0     80.4
+BEAM       2  5           3          1        1.00       1.00            1            6.7    123.4
+BEAM       2 10           3          1        1.00       1.00            1           10.0    182.6
+BEAM       4  3           3          1        1.00       1.00            1            5.0     75.2
+BEAM       4  5           3          1        1.00       1.00            1            7.0    107.7
+BEAM       4 10           3          1        1.00       1.00            1           10.3    173.5
+BEAM       8  3           3          1        1.00       1.00            1            5.0     66.9
+BEAM       8  5           3          1        1.00       1.00            1            7.0    102.0
+BEAM       8 10           3          1        1.00       1.00            1           10.3    174.3

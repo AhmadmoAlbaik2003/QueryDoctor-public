@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.querydoctor</groupId>
+    <artifactId>querydoctor-parent</artifactId>
+    <version>0.1.3</version>
+  </parent>
+
+  <artifactId>querydoctor-eval</artifactId>
+  <name>QueryDoctor evaluation (RQ1 to RQ3)</name>
+
+  <properties>
+    <jar.name>querydoctor-eval</jar.name>
+    <jar.main>com.querydoctor.eval.EvalMain</jar.main>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.querydoctor</groupId>
+      <artifactId>querydoctor-engine</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <!-- Makes the TPC-H data. Apache License 2.0, a port of the official dbgen. -->
+      <groupId>io.trino.tpch</groupId>
+      <artifactId>tpch</artifactId>
+      <version>1.4</version>
+    </dependency>
+    <dependency>
+      <groupId>com.querydoctor</groupId>
+      <artifactId>querydoctor-engine</artifactId>
+      <version>${project.version}</version>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>
