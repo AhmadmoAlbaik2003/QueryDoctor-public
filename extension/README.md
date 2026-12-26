@@ -52,7 +52,7 @@ mvn -f ../engine/pom.xml package     # builds the engine that is copied into dis
 npm ci
 npm test                             # unit tests and the real engine, without a database
 npm run test:vscode                  # inside VS Code, needs the database of ../db
-npm run package:win                  # querydoctor-win32-x64.vsix, with a Java runtime made by jlink
+npm run package:win                  # querydoctor-win32-x64.vsix, with a Java runtime made by jlink from Temurin (TEMURIN_HOME)
 npm run test:package                 # builds the package, installs it in an empty profile and tests it
 ```
 

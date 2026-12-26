@@ -63,6 +63,14 @@ npm run package:win                               # querydoctor-win32-x64.vsix
 npm run test:package                              # the same, then installs and tests it without any other Java
 ```
 
+The last two put a Java runtime into the package, so they need a JDK 25 from
+[Eclipse Temurin](https://adoptium.net), whose license allows passing it on. When `JAVA_HOME` is another Java,
+name the folder of Temurin first:
+
+```powershell
+$env:TEMURIN_HOME = "C:\path\to\jdk-25"
+```
+
 The full build fails when the coverage drops below the limits in `engine/pom.xml` and
 `extension/.c8rc.json`. To see whether the tests would notice a mistake in the analysis, this changes
 the code in more than 600 small ways and lists each change that no test caught (about two minutes):
