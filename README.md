@@ -71,7 +71,8 @@ name the folder of Temurin first:
 $env:TEMURIN_HOME = "C:\path\to\jdk-25"
 ```
 
-GitHub also builds the package after every push and keeps it for 30 days under the artifacts of the run.
+GitHub also builds the package after every push and keeps it for 30 days under the artifacts of the run. It checks the
+libraries for known security problems there too, and again every Monday.
 
 The full build fails when the coverage drops below the limits in `engine/pom.xml` and
 `extension/.c8rc.json`. To see whether the tests would notice a mistake in the analysis, this changes

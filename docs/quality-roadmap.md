@@ -27,8 +27,9 @@ So the code did not need another restructuring. The gap was the last row: nothin
 | Q4 | Fixed versions of `glob` and `minimatch` for the development tools | Known weaknesses | Done |
 | Q5 | CI on GitHub (`.github/workflows/ci.yml`): all of the above and the Java integration tests, on Java 21 and Linux | A push that breaks something unnoticed | Done |
 | Q6 | `.editorconfig` | Mixed indentation and line endings from different editors | Done |
-| Q7 | CI builds the Windows package with the newest Temurin 25, runs the unit tests with that Java, and installs and starts it in VS Code | A package that only one computer can build | Written, not run on GitHub yet |
+| Q7 | CI builds the Windows package with the newest Temurin 25, runs the unit tests with that Java, and installs and starts it in VS Code | A package that only one computer can build | Done |
 | Q8 | `extension/scripts/build.mjs` refuses a Java that is not from Temurin | Passing on an Oracle JDK, whose license sets more conditions | Done |
+| Q9 | OSV-Scanner in CI for the Java libraries, also every Monday | Known weaknesses in the engine; `npm audit` sees only the extension | Done. In `eval` it sees only the libraries named there, not guava 33.1.0, which the TPC-H generator brings along and which has a known weakness (GHSA-xxph-c9ww-hj94). The package does not contain it |
 
 ## 3. Decisions
 
