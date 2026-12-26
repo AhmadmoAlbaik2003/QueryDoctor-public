@@ -47,7 +47,8 @@ describe('Engine', function () {
     const first = pid();
     await run();
     assert.equal(pid(), first);
-    process.kill(first);
+    // At once. On Linux the usual signal lets Java end in order, and it may still answer the next request.
+    process.kill(first, 'SIGKILL');
     await assert.rejects(run(), EngineError); // The crash may be noticed only now.
     assert.equal((await run()).status, 'PARTIAL');
     assert.notEqual(pid(), first);
