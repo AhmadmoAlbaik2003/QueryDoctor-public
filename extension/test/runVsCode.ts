@@ -1,7 +1,8 @@
 // Runs test/vscode inside VS Code: all functions, then an installed copy with and without trust.
 // With --vsix FILE: installs that package like a user does and runs all functions on it, without
-// any Java but its own. Needs the database of db/compose.yaml. Uses the VS Code in VSCODE_PATH or the installed one,
-// else @vscode/test-electron downloads one.
+// any Java but its own. Needs the database of db/compose.yaml. With --no-database after the file: only installs the
+// package, checks its contents and starts it, for a computer without that database.
+// Uses the VS Code in VSCODE_PATH or the installed one, else @vscode/test-electron downloads one.
 
 import { downloadAndUnzipVSCode, resolveCliPathFromVSCodeExecutablePath, runTests } from '@vscode/test-electron';
 import { execFileSync } from 'node:child_process';
@@ -15,8 +16,10 @@ import { PassThrough } from 'node:stream';
 
 const installed = path.join(process.env['LOCALAPPDATA'] ?? '', 'Programs', 'Microsoft VS Code', 'Code.exe');
 const vscodeExecutablePath = process.env['VSCODE_PATH'] ?? (existsSync(installed) ? installed : undefined);
-const password = /^QD_READER_PASSWORD=(.*)$/m.exec(readFileSync('../db/.env', 'utf8'))?.[1]?.trim();
-const benchPassword = /^QD_BENCH_PASSWORD=(.*)$/m.exec(readFileSync('../db/.env', 'utf8'))?.[1]?.trim();
+const noDatabase = process.argv.includes('--no-database');
+const secrets = noDatabase ? '' : readFileSync('../db/.env', 'utf8');
+const password = /^QD_READER_PASSWORD=(.*)$/m.exec(secrets)?.[1]?.trim();
+const benchPassword = /^QD_BENCH_PASSWORD=(.*)$/m.exec(secrets)?.[1]?.trim();
 
 /** Prints the lines of the tests, without the log lines of VS Code itself. */
 function filtered(): PassThrough {
@@ -49,6 +52,10 @@ async function install(vsix: string, home: string): Promise<string> {
     && !/^(package\.json|readme\.md|\.vsixmanifest|dist\/extension\.js|dist\/querydoctor\.jar)$/i.test(file));
   if (other.length > 0 || !files.includes('dist/runtime/bin/java.exe')) {
     throw new Error(`The package has wrong contents: ${other.join(', ') || 'no Java runtime'}`);
+  }
+  const java = execFileSync(path.join(extensions, folder, 'dist/runtime/bin/java.exe'), ['--version'], { encoding: 'utf8' });
+  if (!java.includes('Temurin')) {
+    throw new Error(`The Java runtime of the package is not from Eclipse Temurin: ${java}`);
   }
   return path.join(extensions, folder);
 }
@@ -120,6 +127,9 @@ async function run(suite: 'functions' | 'installed', trusted = true, vsix?: stri
 async function main(): Promise<void> {
   const option = process.argv.indexOf('--vsix');
   if (option < 0) {
+    if (noDatabase) {
+      throw new Error('--no-database works only with --vsix.');
+    }
     await run('functions');
     await run('installed', true);
     await run('installed', false);
@@ -130,7 +140,9 @@ async function main(): Promise<void> {
     throw new Error('Name the package after --vsix.');
   }
   hideJava();
-  await run('functions', true, vsix);
+  if (!noDatabase) {
+    await run('functions', true, vsix);
+  }
   await run('installed', true, vsix);
   await run('installed', false, vsix);
 }

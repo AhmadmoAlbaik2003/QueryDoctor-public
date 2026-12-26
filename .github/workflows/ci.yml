@@ -1,5 +1,6 @@
-# Runs the tests and code checks after every push. The tests in a real VS Code are not part of it:
-# scripts/test-all.ps1 runs them on Windows, the only system with a package.
+# Runs the tests and code checks after every push, and builds the Windows package. Most tests in a real VS Code are not
+# part of it, because they need the test database, and GitHub's Windows computers cannot run its Linux container:
+# scripts/test-all.ps1 and "npm run test:package" run them.
 name: CI
 
 on:
@@ -70,3 +71,41 @@ jobs:
       - name: Look for vulnerable packages
         working-directory: extension
         run: npm audit --audit-level=high
+
+  windows-package:
+    name: Windows package
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin # The package brings this Java along, see extension/scripts/build.mjs.
+          java-version: 25
+          check-latest: true # With the newest security fixes.
+          cache: maven
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - name: Build the engine
+        run: mvn --batch-mode --no-transfer-progress -f engine/pom.xml package -DskipTests
+      - name: Build the package
+        working-directory: extension
+        run: |
+          npm ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run package:win
+      - name: Run the unit tests with the Java of the package
+        working-directory: extension
+        run: npx mocha out/test/unit/*.js
+      - name: Install the package in VS Code and start it
+        working-directory: extension
+        run: node out/runVsCode.js --vsix querydoctor-win32-x64.vsix --no-database
+      - uses: actions/upload-artifact@v7
+        with:
+          name: querydoctor-win32-x64
+          path: extension/querydoctor-win32-x64.vsix
+          if-no-files-found: error
+          retention-days: 30

@@ -27,6 +27,7 @@ So the code did not need another restructuring. The gap was the last row: nothin
 | Q4 | Fixed versions of `glob` and `minimatch` for the development tools | Known weaknesses | Done |
 | Q5 | CI on GitHub (`.github/workflows/ci.yml`): all of the above and the Java integration tests, on Java 21 and Linux | A push that breaks something unnoticed | Done |
 | Q6 | `.editorconfig` | Mixed indentation and line endings from different editors | Done |
+| Q7 | CI builds the Windows package with the newest Temurin 25, runs the unit tests with that Java, and installs and starts it in VS Code | A package that only one computer can build | Written, not run on GitHub yet |
 | Q8 | `extension/scripts/build.mjs` refuses a Java that is not from Temurin | Passing on an Oracle JDK, whose license sets more conditions | Done |
 
 ## 3. Decisions
