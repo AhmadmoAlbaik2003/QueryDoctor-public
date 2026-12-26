@@ -14,6 +14,7 @@ Bugs there are listed below as known limits.
 |---|---|
 | All test suites and code checks, twice in a row from a fresh copy | passed both times: 876 tests, none skipped; the tests run 97.8% of the engine lines and 98.9% of the extension lines |
 | The package installed in an empty VS Code profile without any other Java | passed, 22 tests |
+| The same code on Linux with Java 21, on GitHub: engine, evaluation and extension, without the tests in a real VS Code | passed: 719 Java and 135 extension tests, none skipped. The first run stopped before the Java tests, because Maven Central refused a download; Maven now tries more often |
 | Would the tests notice a mistake? (PIT) | 639 of 655 small changes are caught (98%) |
 | Known security problems in the npm packages | none |
 | Five AI agents read all code; every suspicion was then reproduced or dropped | the lists below |
@@ -86,6 +87,6 @@ take about eight seconds until they are refused.
 ## Not tested
 
 macOS and Linux desktops, a connection pooler such as PgBouncer, a computer that never had Java (the package test hides
-it instead), whether a person understands the report (NFR-06, checked by AI only), and the checks on GitHub, which do not start at the
-moment. The question "Build a real index?" was not seen in the real window, because VS Code shows no such window during a
+it instead), and whether a person understands the report (NFR-06, checked by AI only).
+The question "Build a real index?" was not seen in the real window, because VS Code shows no such window during a
 test; a test checks its text.

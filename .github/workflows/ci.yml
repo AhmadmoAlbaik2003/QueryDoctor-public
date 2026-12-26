@@ -15,6 +15,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Maven Central sometimes refuses GitHub with "429 Too Many Requests". Maven waits and asks again, 3 times by default.
+  MAVEN_OPTS: -Daether.connector.http.retryHandler.count=8
+
 jobs:
   java:
     name: Engine and evaluation
