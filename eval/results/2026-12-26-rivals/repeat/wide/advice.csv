@@ -1,0 +1,13 @@
+statement,tool,table,columns,error
+W01,index_advisor,public.orders,customer_id,
+W01,dexter,public.orders,"region, customer_id",
+W02,index_advisor,public.orders,total_amount,
+W02,dexter,public.orders,total_amount,
+W03,index_advisor,,,
+W03,dexter,public.order_items,"product_id, order_id",
+W04,index_advisor,public.orders,customer_id,
+W04,dexter,,,
+W05,index_advisor,public.orders,customer_id,
+W05,dexter,public.orders,"status, customer_id",
+W06,index_advisor,public.orders,total_amount,
+W06,dexter,public.orders,total_amount,

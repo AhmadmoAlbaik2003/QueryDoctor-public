@@ -18,4 +18,9 @@
     <Package name="com.querydoctor.eval"/>
     <Bug pattern="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"/>
   </Match>
+  <Match>
+    <!-- The statements are files of this project. The other tools also answer those that CheckedStatement refuses. -->
+    <Class name="com.querydoctor.eval.CompareRunner"/>
+    <Bug pattern="SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE"/>
+  </Match>
 </FindBugsFilter>

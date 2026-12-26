@@ -1,0 +1,67 @@
+statement,tool,answered,indexes,index_count,estimated_reduction,share_of_best,median_without_ms,median_with_ms,measured_reduction,size_mb,slower,clearly_slower,error
+Q01,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q01,index_advisor,true,,0,0.0000,,,,,,false,false,
+Q01,dexter,true,,0,0.0000,,,,,,false,false,
+Q02,querydoctor,false,,0,0.0000,,,,,,false,false,"The column s_acctbal needs a table name or alias in front of it, because the query reads several tables."
+Q02,index_advisor,true,part (p_size); partsupp (ps_partkey); partsupp (ps_suppkey),3,0.2174,,,,,,false,false,
+Q02,dexter,true,,0,0.0000,,,,,,false,false,
+Q03,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q03,index_advisor,true,lineitem (l_orderkey),1,0.1145,,,,,,false,false,
+Q03,dexter,true,,0,0.0000,,,,,,false,false,
+Q04,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q04,index_advisor,true,orders (o_orderdate); lineitem (l_orderkey),2,0.3328,,,,,,false,false,
+Q04,dexter,true,,0,0.0000,,,,,,false,false,
+Q05,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q05,index_advisor,true,orders (o_custkey); lineitem (l_orderkey),2,0.2687,,,,,,false,false,
+Q05,dexter,true,,0,0.0000,,,,,,false,false,
+Q06,querydoctor,false,,0,0.0000,,,,,,false,false,"Only columns can be selected, but the SELECT list has a function call."
+Q06,index_advisor,true,,0,0.0000,,,,,,false,false,
+Q06,dexter,true,,0,0.0000,,,,,,false,false,
+Q07,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q07,index_advisor,true,orders (o_custkey); lineitem (l_orderkey),2,0.4638,,,,,,false,false,
+Q07,dexter,true,,0,0.0000,,,,,,false,false,
+Q08,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q08,index_advisor,true,lineitem (l_partkey),1,0.3924,,,,,,false,false,
+Q08,dexter,true,,0,0.0000,,,,,,false,false,
+Q09,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q09,index_advisor,true,nation (n_name); partsupp (ps_partkey); lineitem (l_partkey),3,0.8163,,,,,,false,false,
+Q09,dexter,true,lineitem (l_partkey),1,0.7741,,,,,,false,false,
+Q10,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q10,index_advisor,true,orders (o_orderdate); lineitem (l_orderkey),2,0.1665,,,,,,false,false,
+Q10,dexter,true,,0,0.0000,,,,,,false,false,
+Q11,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q11,index_advisor,true,supplier (s_nationkey); partsupp (ps_suppkey),2,0.8000,,,,,,false,false,
+Q11,dexter,true,partsupp (ps_suppkey),1,0.7960,,,,,,false,false,
+Q12,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q12,index_advisor,true,,0,0.0000,,,,,,false,false,
+Q12,dexter,true,,0,0.0000,,,,,,false,false,
+Q13,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q13,index_advisor,true,orders (o_custkey),1,0.0559,,,,,,false,false,
+Q13,dexter,true,,0,0.0000,,,,,,false,false,
+Q14,querydoctor,false,,0,0.0000,,,,,,false,false,"Only columns can be selected, but the SELECT list has an unsupported expression."
+Q14,index_advisor,true,lineitem (l_shipdate),1,0.2526,,,,,,false,false,
+Q14,dexter,true,,0,0.0000,,,,,,false,false,
+Q15,querydoctor,false,,0,0.0000,,,,,,false,false,WITH queries (CTEs) are not supported.
+Q15,index_advisor,true,lineitem (l_shipdate),1,0.0318,,,,,,false,false,
+Q15,dexter,true,,0,0.0000,,,,,,false,false,
+Q16,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q16,index_advisor,true,part (p_size),1,0.0323,,,,,,false,false,
+Q16,dexter,true,,0,0.0000,,,,,,false,false,
+Q17,querydoctor,false,,0,0.0000,,,,,,false,false,"Only columns can be selected, but the SELECT list has an unsupported expression."
+Q17,index_advisor,true,part (p_brand); part (p_container); lineitem (l_partkey),3,0.9080,,,,,,false,false,
+Q17,dexter,true,lineitem (l_partkey),1,0.9054,,,,,,false,false,
+Q18,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q18,index_advisor,true,lineitem (l_orderkey),1,0.2522,,,,,,false,false,
+Q18,dexter,true,,0,0.0000,,,,,,false,false,
+Q19,querydoctor,false,,0,0.0000,,,,,,false,false,"Only columns can be selected, but the SELECT list has a function call."
+Q19,index_advisor,true,lineitem (l_partkey),1,0.8342,,,,,,false,false,
+Q19,dexter,true,"lineitem (l_shipmode, l_partkey)",1,0.9326,,,,,,false,false,
+Q20,querydoctor,false,,0,0.0000,,,,,,false,false,"The column s_name needs a table name or alias in front of it, because the query reads several tables."
+Q20,index_advisor,true,supplier (s_nationkey); partsupp (ps_partkey); lineitem (l_partkey); lineitem (l_suppkey),4,0.9999,,,,,,false,false,
+Q20,dexter,true,lineitem (l_partkey),1,0.9994,,,,,,false,false,
+Q21,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q21,index_advisor,true,supplier (s_name); lineitem (l_orderkey); lineitem (l_suppkey),3,0.7168,,,,,,false,false,
+Q21,dexter,true,lineitem (l_suppkey),1,0.5657,,,,,,false,false,
+Q22,querydoctor,false,,0,0.0000,,,,,,false,false,GROUP BY and HAVING are not supported.
+Q22,index_advisor,true,customer (c_acctbal); orders (o_custkey),2,0.7509,,,,,,false,false,
+Q22,dexter,true,orders (o_custkey),1,0.7493,,,,,,false,false,

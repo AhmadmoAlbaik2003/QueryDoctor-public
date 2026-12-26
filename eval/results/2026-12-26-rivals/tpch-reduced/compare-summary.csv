@@ -1,0 +1,4 @@
+tool,statements,answered,with_advice,mean_estimated_reduction,mean_share_of_best,share_at_least_95,mean_measured_reduction,median_measured_reduction,indexes,size_mb,slower,clearly_slower
+querydoctor,16,16,11,0.3560,0.7676,10,0.2168,0.1775,11,857.0078,2,2
+index_advisor,16,16,13,0.3636,0.7693,8,-0.0805,0.0621,19,593.7422,4,4
+dexter,16,16,5,0.2650,0.3478,4,0.0339,0.0000,5,191.8281,1,1

@@ -52,6 +52,7 @@ class EvalMainTest {
             "rq2 --statements DIR/sql --database d --user u --port none --out DIR/x | none",
             "rq3 --statements DIR/sql --database d --user u --out DIR/x | --benchmark is required",
             "rq3 --statements DIR/sql --database d --user u --benchmark b --run 5 --out DIR/x | Unknown option: --run",
+            "compare --statements DIR/sql --database d --user u --benchmark b --out DIR/x | --advice is required",
             "tpch-load --database d --user u --scale 0 | --scale must be above 0",
             "rq1-score --findings f --out DIR/x | one or two label sheets",
             "rq1-score --findings f --labels a b c --out DIR/x | one or two label sheets"})

@@ -28,6 +28,10 @@ public final class EvalMain {
                   [--port N] --out DIR
                   Builds every recommended index as a real index on the benchmark database and times
                   it (30 alternating runs by default). Writes rq3-results.csv and rq3-summary.csv.
+              compare --statements DIR --advice FILE --database NAME --user NAME --benchmark ID [--runs N]
+                  [--host H] [--port N] --out DIR
+                  Compares the first suggestion with the advice of other tools (eval/rivals), estimated and
+                  timed with real indexes. --runs 0 only estimates.
               tpch-load --database NAME --user NAME [--scale N] [--host H] [--port N]
                   Fills the empty tables of eval/tpch/schema.sql with TPC-H data (scale factor 1 by default).
             Exit code: 0 done, 1 failed, 2 wrong usage.
@@ -52,6 +56,7 @@ public final class EvalMain {
                 case "rq1-score" -> Rq1Commands.score(options, out, err);
                 case "rq2" -> Rq2Command.run(options, password, out);
                 case "rq3" -> Rq3Command.run(options, password, out);
+                case "compare" -> CompareCommand.run(options, password, out);
                 case "tpch-load" -> TpchCommand.run(options, password, out);
                 default -> throw new IllegalArgumentException("Unknown command: " + args[0]);
             };

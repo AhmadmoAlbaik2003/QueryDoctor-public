@@ -7,6 +7,7 @@
 | `unsupported/`, `unsupported.tsv` | 12 statements that must be refused with a reason (FR-03) |
 | `rq2-wide/` | 6 statements with 5 or 6 usable columns on one table, for RQ2 only, so the full search becomes expensive |
 | [`tpch/`](tpch/README.md) | The TPC-H schema, its queries and the same templates on it, with the results |
+| [`rivals/`](rivals/README.md) | The comparison with index_advisor and Dexter: rules, program and results |
 | `LABELING.md`, `labels/` | Guide and blank sheet for reviewers, and the sheets of two AI models |
 | `results/` | `2026-12-26` is the final run with version 0.1.0; `2026-12-20` is the run in the report; `2026-12-26-tpch` is TPC-H with version 0.1.1; `2026-12-26-v0.1.2` is everything again with version 0.1.2 |
 | `reviewer-kit/`, `tryout-kit/` | What else goes into the two files for them |

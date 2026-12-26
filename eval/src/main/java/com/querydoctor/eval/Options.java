@@ -11,7 +11,7 @@ import java.util.Set;
 final class Options {
 
     private static final Set<String> KNOWN = Set.of("--statements", "--database", "--user", "--host", "--port",
-            "--out", "--findings", "--labels", "--agreed", "--benchmark", "--runs", "--scale");
+            "--out", "--findings", "--labels", "--agreed", "--benchmark", "--runs", "--scale", "--advice");
 
     private final Map<String, List<String>> values;
 

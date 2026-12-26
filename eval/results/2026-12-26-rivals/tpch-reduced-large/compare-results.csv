@@ -1,0 +1,10 @@
+statement,tool,answered,indexes,index_count,estimated_reduction,share_of_best,median_without_ms,median_with_ms,measured_reduction,size_mb,slower,clearly_slower,error
+H01,querydoctor,true,"lineitem (l_returnflag, l_linestatus)",1,0.4736,0.9756,,,,,false,false,
+H01,index_advisor,true,,0,0.0000,0.0000,,,,,false,false,
+H01,dexter,true,,0,0.0000,0.0000,,,,,false,false,
+H07,querydoctor,true,,0,0.0000,,,,,,false,false,
+H07,index_advisor,true,,0,0.0000,,,,,,false,false,
+H07,dexter,true,,0,0.0000,,,,,,false,false,
+H09,querydoctor,true,,0,0.0000,,,,,,false,false,
+H09,index_advisor,true,,0,0.0000,,,,,,false,false,
+H09,dexter,true,,0,0.0000,,,,,,false,false,
